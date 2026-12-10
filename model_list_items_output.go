@@ -22,7 +22,13 @@ var _ MappedNullable = &ListItemsOutput{}
 type ListItemsOutput struct {
 	HasNext *bool `json:"has_next,omitempty"`
 	Items []Item `json:"items,omitempty"`
+	// KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.
+	KeyDetailsIncluded *bool `json:"key_details_included,omitempty"`
+	// KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.
+	KeyDetailsPartial *bool `json:"key_details_partial,omitempty"`
 	NextPage *string `json:"next_page,omitempty"`
+	// ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.
+	ProtectionKeyNamesPartial *bool `json:"protection_key_names_partial,omitempty"`
 }
 
 // NewListItemsOutput instantiates a new ListItemsOutput object
@@ -106,6 +112,70 @@ func (o *ListItemsOutput) SetItems(v []Item) {
 	o.Items = v
 }
 
+// GetKeyDetailsIncluded returns the KeyDetailsIncluded field value if set, zero value otherwise.
+func (o *ListItemsOutput) GetKeyDetailsIncluded() bool {
+	if o == nil || IsNil(o.KeyDetailsIncluded) {
+		var ret bool
+		return ret
+	}
+	return *o.KeyDetailsIncluded
+}
+
+// GetKeyDetailsIncludedOk returns a tuple with the KeyDetailsIncluded field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListItemsOutput) GetKeyDetailsIncludedOk() (*bool, bool) {
+	if o == nil || IsNil(o.KeyDetailsIncluded) {
+		return nil, false
+	}
+	return o.KeyDetailsIncluded, true
+}
+
+// HasKeyDetailsIncluded returns a boolean if a field has been set.
+func (o *ListItemsOutput) HasKeyDetailsIncluded() bool {
+	if o != nil && !IsNil(o.KeyDetailsIncluded) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyDetailsIncluded gets a reference to the given bool and assigns it to the KeyDetailsIncluded field.
+func (o *ListItemsOutput) SetKeyDetailsIncluded(v bool) {
+	o.KeyDetailsIncluded = &v
+}
+
+// GetKeyDetailsPartial returns the KeyDetailsPartial field value if set, zero value otherwise.
+func (o *ListItemsOutput) GetKeyDetailsPartial() bool {
+	if o == nil || IsNil(o.KeyDetailsPartial) {
+		var ret bool
+		return ret
+	}
+	return *o.KeyDetailsPartial
+}
+
+// GetKeyDetailsPartialOk returns a tuple with the KeyDetailsPartial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListItemsOutput) GetKeyDetailsPartialOk() (*bool, bool) {
+	if o == nil || IsNil(o.KeyDetailsPartial) {
+		return nil, false
+	}
+	return o.KeyDetailsPartial, true
+}
+
+// HasKeyDetailsPartial returns a boolean if a field has been set.
+func (o *ListItemsOutput) HasKeyDetailsPartial() bool {
+	if o != nil && !IsNil(o.KeyDetailsPartial) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyDetailsPartial gets a reference to the given bool and assigns it to the KeyDetailsPartial field.
+func (o *ListItemsOutput) SetKeyDetailsPartial(v bool) {
+	o.KeyDetailsPartial = &v
+}
+
 // GetNextPage returns the NextPage field value if set, zero value otherwise.
 func (o *ListItemsOutput) GetNextPage() string {
 	if o == nil || IsNil(o.NextPage) {
@@ -138,6 +208,38 @@ func (o *ListItemsOutput) SetNextPage(v string) {
 	o.NextPage = &v
 }
 
+// GetProtectionKeyNamesPartial returns the ProtectionKeyNamesPartial field value if set, zero value otherwise.
+func (o *ListItemsOutput) GetProtectionKeyNamesPartial() bool {
+	if o == nil || IsNil(o.ProtectionKeyNamesPartial) {
+		var ret bool
+		return ret
+	}
+	return *o.ProtectionKeyNamesPartial
+}
+
+// GetProtectionKeyNamesPartialOk returns a tuple with the ProtectionKeyNamesPartial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListItemsOutput) GetProtectionKeyNamesPartialOk() (*bool, bool) {
+	if o == nil || IsNil(o.ProtectionKeyNamesPartial) {
+		return nil, false
+	}
+	return o.ProtectionKeyNamesPartial, true
+}
+
+// HasProtectionKeyNamesPartial returns a boolean if a field has been set.
+func (o *ListItemsOutput) HasProtectionKeyNamesPartial() bool {
+	if o != nil && !IsNil(o.ProtectionKeyNamesPartial) {
+		return true
+	}
+
+	return false
+}
+
+// SetProtectionKeyNamesPartial gets a reference to the given bool and assigns it to the ProtectionKeyNamesPartial field.
+func (o *ListItemsOutput) SetProtectionKeyNamesPartial(v bool) {
+	o.ProtectionKeyNamesPartial = &v
+}
+
 func (o ListItemsOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -154,8 +256,17 @@ func (o ListItemsOutput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Items) {
 		toSerialize["items"] = o.Items
 	}
+	if !IsNil(o.KeyDetailsIncluded) {
+		toSerialize["key_details_included"] = o.KeyDetailsIncluded
+	}
+	if !IsNil(o.KeyDetailsPartial) {
+		toSerialize["key_details_partial"] = o.KeyDetailsPartial
+	}
 	if !IsNil(o.NextPage) {
 		toSerialize["next_page"] = o.NextPage
+	}
+	if !IsNil(o.ProtectionKeyNamesPartial) {
+		toSerialize["protection_key_names_partial"] = o.ProtectionKeyNamesPartial
 	}
 	return toSerialize, nil
 }

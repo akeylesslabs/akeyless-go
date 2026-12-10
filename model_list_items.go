@@ -24,7 +24,9 @@ type ListItems struct {
 	Accessibility *string `json:"accessibility,omitempty"`
 	// Filter by item name/username/website or part of it
 	AdvancedFilter *string `json:"advanced-filter,omitempty"`
-	// Filter by items with ARA functionality enabled
+	// Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.
+	AiConnectorOnly *bool `json:"ai-connector-only,omitempty"`
+	// Filter by AI connectors that an ARA rule lets the caller use
 	AraOnly *bool `json:"ara-only,omitempty"`
 	// Retrieve all items using pagination, when disabled retrieving only first 1000 items
 	AutoPagination *string `json:"auto-pagination,omitempty"`
@@ -44,6 +46,7 @@ type ListItems struct {
 	Path *string `json:"path,omitempty"`
 	// Filter by items with SRA functionality enabled
 	SraOnly *bool `json:"sra-only,omitempty"`
+	// The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.
 	SubTypes []string `json:"sub-types,omitempty"`
 	// Filter by item tag
 	Tag *string `json:"tag,omitempty"`
@@ -63,6 +66,8 @@ func NewListItems() *ListItems {
 	this := ListItems{}
 	var accessibility string = "regular"
 	this.Accessibility = &accessibility
+	var aiConnectorOnly bool = false
+	this.AiConnectorOnly = &aiConnectorOnly
 	var araOnly bool = false
 	this.AraOnly = &araOnly
 	var autoPagination string = "enabled"
@@ -83,6 +88,8 @@ func NewListItemsWithDefaults() *ListItems {
 	this := ListItems{}
 	var accessibility string = "regular"
 	this.Accessibility = &accessibility
+	var aiConnectorOnly bool = false
+	this.AiConnectorOnly = &aiConnectorOnly
 	var araOnly bool = false
 	this.AraOnly = &araOnly
 	var autoPagination string = "enabled"
@@ -158,6 +165,38 @@ func (o *ListItems) HasAdvancedFilter() bool {
 // SetAdvancedFilter gets a reference to the given string and assigns it to the AdvancedFilter field.
 func (o *ListItems) SetAdvancedFilter(v string) {
 	o.AdvancedFilter = &v
+}
+
+// GetAiConnectorOnly returns the AiConnectorOnly field value if set, zero value otherwise.
+func (o *ListItems) GetAiConnectorOnly() bool {
+	if o == nil || IsNil(o.AiConnectorOnly) {
+		var ret bool
+		return ret
+	}
+	return *o.AiConnectorOnly
+}
+
+// GetAiConnectorOnlyOk returns a tuple with the AiConnectorOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListItems) GetAiConnectorOnlyOk() (*bool, bool) {
+	if o == nil || IsNil(o.AiConnectorOnly) {
+		return nil, false
+	}
+	return o.AiConnectorOnly, true
+}
+
+// HasAiConnectorOnly returns a boolean if a field has been set.
+func (o *ListItems) HasAiConnectorOnly() bool {
+	if o != nil && !IsNil(o.AiConnectorOnly) {
+		return true
+	}
+
+	return false
+}
+
+// SetAiConnectorOnly gets a reference to the given bool and assigns it to the AiConnectorOnly field.
+func (o *ListItems) SetAiConnectorOnly(v bool) {
+	o.AiConnectorOnly = &v
 }
 
 // GetAraOnly returns the AraOnly field value if set, zero value otherwise.
@@ -655,6 +694,9 @@ func (o ListItems) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AdvancedFilter) {
 		toSerialize["advanced-filter"] = o.AdvancedFilter
+	}
+	if !IsNil(o.AiConnectorOnly) {
+		toSerialize["ai-connector-only"] = o.AiConnectorOnly
 	}
 	if !IsNil(o.AraOnly) {
 		toSerialize["ara-only"] = o.AraOnly

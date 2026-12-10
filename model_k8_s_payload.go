@@ -23,6 +23,7 @@ type K8SPayload struct {
 	Ca []int32 `json:"ca,omitempty"`
 	ClientCert []int32 `json:"client_cert,omitempty"`
 	ClientKey []int32 `json:"client_key,omitempty"`
+	K8sTargetId *int64 `json:"k8s_target_id,omitempty"`
 	Namespace *string `json:"namespace,omitempty"`
 	Password *string `json:"password,omitempty"`
 	Server *string `json:"server,omitempty"`
@@ -142,6 +143,38 @@ func (o *K8SPayload) HasClientKey() bool {
 // SetClientKey gets a reference to the given []int32 and assigns it to the ClientKey field.
 func (o *K8SPayload) SetClientKey(v []int32) {
 	o.ClientKey = v
+}
+
+// GetK8sTargetId returns the K8sTargetId field value if set, zero value otherwise.
+func (o *K8SPayload) GetK8sTargetId() int64 {
+	if o == nil || IsNil(o.K8sTargetId) {
+		var ret int64
+		return ret
+	}
+	return *o.K8sTargetId
+}
+
+// GetK8sTargetIdOk returns a tuple with the K8sTargetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *K8SPayload) GetK8sTargetIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.K8sTargetId) {
+		return nil, false
+	}
+	return o.K8sTargetId, true
+}
+
+// HasK8sTargetId returns a boolean if a field has been set.
+func (o *K8SPayload) HasK8sTargetId() bool {
+	if o != nil && !IsNil(o.K8sTargetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetK8sTargetId gets a reference to the given int64 and assigns it to the K8sTargetId field.
+func (o *K8SPayload) SetK8sTargetId(v int64) {
+	o.K8sTargetId = &v
 }
 
 // GetNamespace returns the Namespace field value if set, zero value otherwise.
@@ -354,6 +387,9 @@ func (o K8SPayload) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ClientKey) {
 		toSerialize["client_key"] = o.ClientKey
+	}
+	if !IsNil(o.K8sTargetId) {
+		toSerialize["k8s_target_id"] = o.K8sTargetId
 	}
 	if !IsNil(o.Namespace) {
 		toSerialize["namespace"] = o.Namespace

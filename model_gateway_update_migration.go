@@ -175,7 +175,7 @@ type GatewayUpdateMigration struct {
 	SkipDryRun *string `json:"skip-dry-run,omitempty"`
 	// Target location in Akeyless for imported secrets
 	TargetLocation string `json:"target-location"`
-	// Name of existing target to use to create the migration
+	// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
 	TargetName *string `json:"target-name,omitempty"`
 	// Authentication token (see `/auth` and `/configure`)
 	Token *string `json:"token,omitempty"`

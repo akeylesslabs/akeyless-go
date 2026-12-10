@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AzureTargetId** | Pointer to **int64** |  | [optional] 
 **Client** | Pointer to **string** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Secret** | Pointer to **string** |  | [optional] 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewAzurePayloadWithDefaults instantiates a new AzurePayload object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAzureTargetId
+
+`func (o *AzurePayload) GetAzureTargetId() int64`
+
+GetAzureTargetId returns the AzureTargetId field if non-nil, zero value otherwise.
+
+### GetAzureTargetIdOk
+
+`func (o *AzurePayload) GetAzureTargetIdOk() (*int64, bool)`
+
+GetAzureTargetIdOk returns a tuple with the AzureTargetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAzureTargetId
+
+`func (o *AzurePayload) SetAzureTargetId(v int64)`
+
+SetAzureTargetId sets AzureTargetId field to given value.
+
+### HasAzureTargetId
+
+`func (o *AzurePayload) HasAzureTargetId() bool`
+
+HasAzureTargetId returns a boolean if a field has been set.
 
 ### GetClient
 

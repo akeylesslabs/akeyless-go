@@ -24,10 +24,10 @@ Name | Type | Description | Notes
 **CriticalKeyUsage** | Pointer to **string** | Mark key usage as critical [true/false] | [optional] [default to "true"]
 **DeleteProtection** | Pointer to **string** | Protection from accidental deletion of this object [true/false] | [optional] 
 **Description** | Pointer to **string** | Description of the object | [optional] 
-**DestinationPath** | Pointer to **string** | A path in which to save generated certificates | [optional] 
+**DestinationPath** | Pointer to **string** | A path in which to save generated certificates. SCEP-issued certificates are never stored. | [optional] 
 **DisableWildcards** | Pointer to **bool** | If set, generation of wildcard certificates will be disabled. | [optional] 
 **EnableAcme** | Pointer to **bool** | If set, the cert issuer will support the acme protocol | [optional] 
-**EnableScep** | Pointer to **bool** | If set, the cert issuer will support the scep protocol | [optional] 
+**EnableScep** | Pointer to **NullableBool** | If set, the cert issuer will support the scep protocol | [optional] 
 **ExpirationEventIn** | Pointer to **[]string** | How many days before the expiration of the certificate would you like to be notified. | [optional] 
 **GwClusterUrl** | Pointer to **string** | The GW cluster URL to issue the certificate from. Required in Public CA mode, to allow CRLs on private CA, or to enable ACME | [optional] 
 **IsCa** | Pointer to **bool** | If set, the basic constraints extension will be added to certificate | [optional] 
@@ -48,8 +48,10 @@ Name | Type | Description | Notes
 **ProtectCertificates** | Pointer to **bool** | Whether to protect generated certificates from deletion | [optional] 
 **Province** | Pointer to **string** | A comma-separated list of provinces that will be set in the issued certificate | [optional] 
 **RmTag** | Pointer to **[]string** | List of the existent tags that will be removed from this item | [optional] 
-**ScepChallengeType** | Pointer to **string** | SCEP challenge type. Only static is supported in this stage | [optional] 
+**ScepAzureTarget** | Pointer to **string** | Existing Azure target to associate in dynamic mode | [optional] 
+**ScepChallengeType** | Pointer to **string** | SCEP challenge type. Supported values: static and dynamic | [optional] 
 **ScepPassword** | Pointer to **string** | SCEP static challenge password. Request-only; never returned by Describe | [optional] 
+**ScepRaKeyName** | Pointer to **string** | SCEP RA key name (intune mode only) | [optional] 
 **ScheduledRenew** | Pointer to **int64** | Number of days before expiration to renew certificates | [optional] 
 **ServerFlag** | Pointer to **bool** | If set, certificates will be flagged for server auth use | [optional] 
 **SignerKeyName** | Pointer to **string** | A key to sign the certificate with, required in Private CA mode | [optional] 
@@ -678,6 +680,16 @@ SetEnableScep sets EnableScep field to given value.
 
 HasEnableScep returns a boolean if a field has been set.
 
+### SetEnableScepNil
+
+`func (o *UpdatePKICertIssuer) SetEnableScepNil(b bool)`
+
+ SetEnableScepNil sets the value for EnableScep to be an explicit nil
+
+### UnsetEnableScep
+`func (o *UpdatePKICertIssuer) UnsetEnableScep()`
+
+UnsetEnableScep ensures that no value is present for EnableScep, not even an explicit nil
 ### GetExpirationEventIn
 
 `func (o *UpdatePKICertIssuer) GetExpirationEventIn() []string`
@@ -1173,6 +1185,31 @@ SetRmTag sets RmTag field to given value.
 
 HasRmTag returns a boolean if a field has been set.
 
+### GetScepAzureTarget
+
+`func (o *UpdatePKICertIssuer) GetScepAzureTarget() string`
+
+GetScepAzureTarget returns the ScepAzureTarget field if non-nil, zero value otherwise.
+
+### GetScepAzureTargetOk
+
+`func (o *UpdatePKICertIssuer) GetScepAzureTargetOk() (*string, bool)`
+
+GetScepAzureTargetOk returns a tuple with the ScepAzureTarget field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScepAzureTarget
+
+`func (o *UpdatePKICertIssuer) SetScepAzureTarget(v string)`
+
+SetScepAzureTarget sets ScepAzureTarget field to given value.
+
+### HasScepAzureTarget
+
+`func (o *UpdatePKICertIssuer) HasScepAzureTarget() bool`
+
+HasScepAzureTarget returns a boolean if a field has been set.
+
 ### GetScepChallengeType
 
 `func (o *UpdatePKICertIssuer) GetScepChallengeType() string`
@@ -1222,6 +1259,31 @@ SetScepPassword sets ScepPassword field to given value.
 `func (o *UpdatePKICertIssuer) HasScepPassword() bool`
 
 HasScepPassword returns a boolean if a field has been set.
+
+### GetScepRaKeyName
+
+`func (o *UpdatePKICertIssuer) GetScepRaKeyName() string`
+
+GetScepRaKeyName returns the ScepRaKeyName field if non-nil, zero value otherwise.
+
+### GetScepRaKeyNameOk
+
+`func (o *UpdatePKICertIssuer) GetScepRaKeyNameOk() (*string, bool)`
+
+GetScepRaKeyNameOk returns a tuple with the ScepRaKeyName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScepRaKeyName
+
+`func (o *UpdatePKICertIssuer) SetScepRaKeyName(v string)`
+
+SetScepRaKeyName sets ScepRaKeyName field to given value.
+
+### HasScepRaKeyName
+
+`func (o *UpdatePKICertIssuer) HasScepRaKeyName() bool`
+
+HasScepRaKeyName returns a boolean if a field has been set.
 
 ### GetScheduledRenew
 

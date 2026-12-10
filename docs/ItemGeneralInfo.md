@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AgenticRules** | Pointer to [**AgenticRules**](AgenticRules.md) |  | [optional] 
+**AiConnector** | Pointer to **bool** |  | [optional] 
 **CertIssueDetails** | Pointer to [**CertificateIssueInfo**](CertificateIssueInfo.md) |  | [optional] 
 **CertificateChainInfo** | Pointer to [**CertificateChainInfo**](CertificateChainInfo.md) |  | [optional] 
 **CertificateFormat** | Pointer to **string** |  | [optional] 
@@ -71,6 +72,31 @@ SetAgenticRules sets AgenticRules field to given value.
 `func (o *ItemGeneralInfo) HasAgenticRules() bool`
 
 HasAgenticRules returns a boolean if a field has been set.
+
+### GetAiConnector
+
+`func (o *ItemGeneralInfo) GetAiConnector() bool`
+
+GetAiConnector returns the AiConnector field if non-nil, zero value otherwise.
+
+### GetAiConnectorOk
+
+`func (o *ItemGeneralInfo) GetAiConnectorOk() (*bool, bool)`
+
+GetAiConnectorOk returns a tuple with the AiConnector field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAiConnector
+
+`func (o *ItemGeneralInfo) SetAiConnector(v bool)`
+
+SetAiConnector sets AiConnector field to given value.
+
+### HasAiConnector
+
+`func (o *ItemGeneralInfo) HasAiConnector() bool`
+
+HasAiConnector returns a boolean if a field has been set.
 
 ### GetCertIssueDetails
 

@@ -4,11 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CertificateName** | Pointer to **string** |  | [optional] 
 **IssuerDisplayId** | Pointer to **string** |  | [optional] 
 **IssuerName** | Pointer to **string** |  | [optional] 
 **KeyName** | Pointer to **string** |  | [optional] 
-**ScepUrl** | Pointer to **string** |  | [optional] 
+**RaKeyName** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -28,31 +27,6 @@ will change when the set of required properties is changed
 NewGenerateIntermediateCAOutputWithDefaults instantiates a new GenerateIntermediateCAOutput object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetCertificateName
-
-`func (o *GenerateIntermediateCAOutput) GetCertificateName() string`
-
-GetCertificateName returns the CertificateName field if non-nil, zero value otherwise.
-
-### GetCertificateNameOk
-
-`func (o *GenerateIntermediateCAOutput) GetCertificateNameOk() (*string, bool)`
-
-GetCertificateNameOk returns a tuple with the CertificateName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCertificateName
-
-`func (o *GenerateIntermediateCAOutput) SetCertificateName(v string)`
-
-SetCertificateName sets CertificateName field to given value.
-
-### HasCertificateName
-
-`func (o *GenerateIntermediateCAOutput) HasCertificateName() bool`
-
-HasCertificateName returns a boolean if a field has been set.
 
 ### GetIssuerDisplayId
 
@@ -129,30 +103,30 @@ SetKeyName sets KeyName field to given value.
 
 HasKeyName returns a boolean if a field has been set.
 
-### GetScepUrl
+### GetRaKeyName
 
-`func (o *GenerateIntermediateCAOutput) GetScepUrl() string`
+`func (o *GenerateIntermediateCAOutput) GetRaKeyName() string`
 
-GetScepUrl returns the ScepUrl field if non-nil, zero value otherwise.
+GetRaKeyName returns the RaKeyName field if non-nil, zero value otherwise.
 
-### GetScepUrlOk
+### GetRaKeyNameOk
 
-`func (o *GenerateIntermediateCAOutput) GetScepUrlOk() (*string, bool)`
+`func (o *GenerateIntermediateCAOutput) GetRaKeyNameOk() (*string, bool)`
 
-GetScepUrlOk returns a tuple with the ScepUrl field if it's non-nil, zero value otherwise
+GetRaKeyNameOk returns a tuple with the RaKeyName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetScepUrl
+### SetRaKeyName
 
-`func (o *GenerateIntermediateCAOutput) SetScepUrl(v string)`
+`func (o *GenerateIntermediateCAOutput) SetRaKeyName(v string)`
 
-SetScepUrl sets ScepUrl field to given value.
+SetRaKeyName sets RaKeyName field to given value.
 
-### HasScepUrl
+### HasRaKeyName
 
-`func (o *GenerateIntermediateCAOutput) HasScepUrl() bool`
+`func (o *GenerateIntermediateCAOutput) HasRaKeyName() bool`
 
-HasScepUrl returns a boolean if a field has been set.
+HasRaKeyName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

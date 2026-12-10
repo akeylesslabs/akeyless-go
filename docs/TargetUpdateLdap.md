@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BindDn** | **string** | Bind DN | 
 **BindDnPassword** | **string** | Bind DN Password | 
+**CustomField** | Pointer to **map[string]string** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **DeleteProtection** | Pointer to **string** | Protection from accidental deletion of this object [true/false] | [optional] 
 **Description** | Pointer to **string** | Description of the object | [optional] 
 **Json** | Pointer to **bool** | Set output format to JSON | [optional] [default to false]
@@ -83,6 +84,31 @@ and a boolean to check if the value has been set.
 
 SetBindDnPassword sets BindDnPassword field to given value.
 
+
+### GetCustomField
+
+`func (o *TargetUpdateLdap) GetCustomField() map[string]string`
+
+GetCustomField returns the CustomField field if non-nil, zero value otherwise.
+
+### GetCustomFieldOk
+
+`func (o *TargetUpdateLdap) GetCustomFieldOk() (*map[string]string, bool)`
+
+GetCustomFieldOk returns a tuple with the CustomField field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomField
+
+`func (o *TargetUpdateLdap) SetCustomField(v map[string]string)`
+
+SetCustomField sets CustomField field to given value.
+
+### HasCustomField
+
+`func (o *TargetUpdateLdap) HasCustomField() bool`
+
+HasCustomField returns a boolean if a field has been set.
 
 ### GetDeleteProtection
 

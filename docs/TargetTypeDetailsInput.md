@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **F5BigIpTargetDetails** | Pointer to [**F5BigIpTargetDetails**](F5BigIpTargetDetails.md) |  | [optional] 
 **GcpTargetDetails** | Pointer to [**GcpTargetDetails**](GcpTargetDetails.md) |  | [optional] 
 **GeminiTargetDetails** | Pointer to [**GeminiTargetDetails**](GeminiTargetDetails.md) |  | [optional] 
+**GenericAcmeTargetDetails** | Pointer to [**GenericACMETargetDetails**](GenericACMETargetDetails.md) |  | [optional] 
 **GithubTargetDetails** | Pointer to [**GithubTargetDetails**](GithubTargetDetails.md) |  | [optional] 
 **GitlabTargetDetails** | Pointer to [**GitlabTargetDetails**](GitlabTargetDetails.md) |  | [optional] 
 **GkeTargetDetails** | Pointer to [**GKETargetDetails**](GKETargetDetails.md) |  | [optional] 
@@ -570,6 +571,31 @@ SetGeminiTargetDetails sets GeminiTargetDetails field to given value.
 `func (o *TargetTypeDetailsInput) HasGeminiTargetDetails() bool`
 
 HasGeminiTargetDetails returns a boolean if a field has been set.
+
+### GetGenericAcmeTargetDetails
+
+`func (o *TargetTypeDetailsInput) GetGenericAcmeTargetDetails() GenericACMETargetDetails`
+
+GetGenericAcmeTargetDetails returns the GenericAcmeTargetDetails field if non-nil, zero value otherwise.
+
+### GetGenericAcmeTargetDetailsOk
+
+`func (o *TargetTypeDetailsInput) GetGenericAcmeTargetDetailsOk() (*GenericACMETargetDetails, bool)`
+
+GetGenericAcmeTargetDetailsOk returns a tuple with the GenericAcmeTargetDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGenericAcmeTargetDetails
+
+`func (o *TargetTypeDetailsInput) SetGenericAcmeTargetDetails(v GenericACMETargetDetails)`
+
+SetGenericAcmeTargetDetails sets GenericAcmeTargetDetails field to given value.
+
+### HasGenericAcmeTargetDetails
+
+`func (o *TargetTypeDetailsInput) HasGenericAcmeTargetDetails() bool`
+
+HasGenericAcmeTargetDetails returns a boolean if a field has been set.
 
 ### GetGithubTargetDetails
 

@@ -24,6 +24,8 @@ var _ MappedNullable = &CreateDockerhubTarget{}
 type CreateDockerhubTarget struct {
 	// Deprecated - use description
 	Comment *string `json:"comment,omitempty"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
 	// Password for docker repository
@@ -104,6 +106,38 @@ func (o *CreateDockerhubTarget) HasComment() bool {
 // SetComment gets a reference to the given string and assigns it to the Comment field.
 func (o *CreateDockerhubTarget) SetComment(v string) {
 	o.Comment = &v
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *CreateDockerhubTarget) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDockerhubTarget) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *CreateDockerhubTarget) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *CreateDockerhubTarget) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -494,6 +528,9 @@ func (o CreateDockerhubTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
+	}
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
 	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description

@@ -22,20 +22,22 @@ var _ MappedNullable = &RotatedSecretCreateAerospike{}
 
 // RotatedSecretCreateAerospike rotatedSecretCreateAerospike is a command that creates a rotated secret item.
 type RotatedSecretCreateAerospike struct {
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	AraEnabled *bool `json:"ara-enabled,omitempty"`
 	// The credentials to connect with use-user-creds/use-target-creds
 	AuthenticationCredentials *string `json:"authentication-credentials,omitempty"`
 	AutoRotate *string `json:"auto-rotate,omitempty"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	DeleteProtection *string `json:"delete_protection,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	EnableAgenticRuntimeAuthority *bool `json:"enable-agentic-runtime-authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	EnableAiQuorum *bool `json:"enable-ai-quorum,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	InputRule []string `json:"input-rule,omitempty"`
 	// Additional custom fields to associate with the item
 	ItemCustomFields *map[string]string `json:"item-custom-fields,omitempty"`
@@ -50,7 +52,7 @@ type RotatedSecretCreateAerospike struct {
 	MaxVersions *string `json:"max-versions,omitempty"`
 	// Rotated secret name
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	OutputRule []string `json:"output-rule,omitempty"`
 	// The length of the password to be generated
 	PasswordLength *string `json:"password-length,omitempty"`
@@ -209,6 +211,38 @@ func (o *RotatedSecretCreateAerospike) HasAutoRotate() bool {
 // SetAutoRotate gets a reference to the given string and assigns it to the AutoRotate field.
 func (o *RotatedSecretCreateAerospike) SetAutoRotate(v string) {
 	o.AutoRotate = &v
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *RotatedSecretCreateAerospike) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RotatedSecretCreateAerospike) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *RotatedSecretCreateAerospike) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *RotatedSecretCreateAerospike) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDeleteProtection returns the DeleteProtection field value if set, zero value otherwise.
@@ -1165,6 +1199,9 @@ func (o RotatedSecretCreateAerospike) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AutoRotate) {
 		toSerialize["auto-rotate"] = o.AutoRotate
+	}
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
 	}
 	if !IsNil(o.DeleteProtection) {
 		toSerialize["delete_protection"] = o.DeleteProtection

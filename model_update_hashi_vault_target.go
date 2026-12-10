@@ -22,6 +22,8 @@ var _ MappedNullable = &UpdateHashiVaultTarget{}
 
 // UpdateHashiVaultTarget updateHashiVaultTarget is a command that updates an existing target. [Deprecated: Use target-update-hashi-vault command]
 type UpdateHashiVaultTarget struct {
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
 	// HashiCorp Vault API URL, e.g. https://vault-mgr01:8200
@@ -78,6 +80,38 @@ func NewUpdateHashiVaultTargetWithDefaults() *UpdateHashiVaultTarget {
 	var json bool = false
 	this.Json = &json
 	return &this
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *UpdateHashiVaultTarget) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateHashiVaultTarget) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *UpdateHashiVaultTarget) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *UpdateHashiVaultTarget) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -594,6 +628,9 @@ func (o UpdateHashiVaultTarget) MarshalJSON() ([]byte, error) {
 
 func (o UpdateHashiVaultTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}

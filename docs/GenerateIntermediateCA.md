@@ -8,14 +8,16 @@ Name | Type | Description | Notes
 **AllowedDomains** | Pointer to **string** | Allowed domains for future leaf issuance, not inherited into the SCEP subordinate CA certificate | [optional] 
 **CommonName** | Pointer to **string** | Optional Common Name for the intermediate CA certificate | [optional] 
 **DeleteProtection** | Pointer to **string** | Protection from accidental deletion of this object [true/false] | [optional] 
-**DestinationPath** | Pointer to **string** | Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path. | [optional] 
-**EnableScep** | Pointer to **bool** | Enable the fixed SCEP Stage 1 profile | [optional] 
+**DestinationPath** | Pointer to **string** | Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path. | [optional] 
+**EnableScep** | Pointer to **bool** | Enable SCEP issuance for static or dynamic challenge type | [optional] 
 **ExtendedKeyUsage** | Pointer to **string** | Extended key usage for future leaf issuance (serverauth / clientauth / codesigning) | [optional] [default to "serverauth,clientauth"]
 **Json** | Pointer to **bool** | Set output format to JSON | [optional] [default to false]
 **MaxPathLen** | Pointer to **int64** | The maximum path length of the generated intermediate CA certificate | [optional] [default to 0]
 **Name** | **string** | Base path for derived intermediate CA resources | 
 **ParentCaName** | Pointer to **string** | Parent PKI certificate issuer name | [optional] 
-**ScepPassword** | Pointer to **string** | SCEP static challenge password. Request-only; never returned | [optional] 
+**ScepAzureTarget** | Pointer to **string** | Existing Azure target to associate for dynamic SCEP mode | [optional] 
+**ScepChallengeType** | Pointer to **string** | SCEP challenge type. Supported values: static and dynamic | [optional] 
+**ScepPassword** | Pointer to **string** | SCEP static challenge password. Request-only; never returned. Not allowed for intune. | [optional] 
 **SplitLevel** | Pointer to **int64** | The number of fragments that the DFC key will be split into | [optional] [default to 3]
 **Token** | Pointer to **string** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) | [optional] 
 **Ttl** | Pointer to **string** | Maximum TTL for certificates issued by the new intermediate issuer, supported formats are s,m,h,d | [optional] 
@@ -309,6 +311,56 @@ SetParentCaName sets ParentCaName field to given value.
 `func (o *GenerateIntermediateCA) HasParentCaName() bool`
 
 HasParentCaName returns a boolean if a field has been set.
+
+### GetScepAzureTarget
+
+`func (o *GenerateIntermediateCA) GetScepAzureTarget() string`
+
+GetScepAzureTarget returns the ScepAzureTarget field if non-nil, zero value otherwise.
+
+### GetScepAzureTargetOk
+
+`func (o *GenerateIntermediateCA) GetScepAzureTargetOk() (*string, bool)`
+
+GetScepAzureTargetOk returns a tuple with the ScepAzureTarget field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScepAzureTarget
+
+`func (o *GenerateIntermediateCA) SetScepAzureTarget(v string)`
+
+SetScepAzureTarget sets ScepAzureTarget field to given value.
+
+### HasScepAzureTarget
+
+`func (o *GenerateIntermediateCA) HasScepAzureTarget() bool`
+
+HasScepAzureTarget returns a boolean if a field has been set.
+
+### GetScepChallengeType
+
+`func (o *GenerateIntermediateCA) GetScepChallengeType() string`
+
+GetScepChallengeType returns the ScepChallengeType field if non-nil, zero value otherwise.
+
+### GetScepChallengeTypeOk
+
+`func (o *GenerateIntermediateCA) GetScepChallengeTypeOk() (*string, bool)`
+
+GetScepChallengeTypeOk returns a tuple with the ScepChallengeType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScepChallengeType
+
+`func (o *GenerateIntermediateCA) SetScepChallengeType(v string)`
+
+SetScepChallengeType sets ScepChallengeType field to given value.
+
+### HasScepChallengeType
+
+`func (o *GenerateIntermediateCA) HasScepChallengeType() bool`
+
+HasScepChallengeType returns a boolean if a field has been set.
 
 ### GetScepPassword
 

@@ -22,19 +22,19 @@ var _ MappedNullable = &DynamicSecretTmpCredsGet{}
 
 // DynamicSecretTmpCredsGet dynamicSecretTmpCredsGet is a command that returns dynamic secret temp creds
 type DynamicSecretTmpCredsGet struct {
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	AraEnabled *bool `json:"ara-enabled,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	EnableAgenticRuntimeAuthority *bool `json:"enable-agentic-runtime-authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	EnableAiQuorum *bool `json:"enable-ai-quorum,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	InputRule []string `json:"input-rule,omitempty"`
 	// Set output format to JSON
 	Json *bool `json:"json,omitempty"`
 	// Dynamic secret name
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	OutputRule []string `json:"output-rule,omitempty"`
 	// If set, dry-run will be skipped [true/false]
 	SkipDryRun *bool `json:"skip-dry-run,omitempty"`

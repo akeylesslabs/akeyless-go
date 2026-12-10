@@ -20,8 +20,12 @@ var _ MappedNullable = &BastionGlobalConf{}
 
 // BastionGlobalConf struct for BastionGlobalConf
 type BastionGlobalConf struct {
+	// Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+	AllowedAccessIds []string `json:"allowed_access_ids,omitempty"`
 	AllowedBastionUrls []string `json:"allowed_bastion_urls,omitempty"`
 	AllowedSshUrl *string `json:"allowed_ssh_url,omitempty"`
+	// Access IDs refused a Remote Access session, even when allowed
+	BlockedAccessIds []string `json:"blocked_access_ids,omitempty"`
 	DefaultSessionTtlMinutes *int64 `json:"default_session_ttl_minutes,omitempty"`
 	LegacySigningAlg *bool `json:"legacy_signing_alg,omitempty"`
 	RdpUsernameSubClaim *string `json:"rdp_username_sub_claim,omitempty"`
@@ -43,6 +47,38 @@ func NewBastionGlobalConf() *BastionGlobalConf {
 func NewBastionGlobalConfWithDefaults() *BastionGlobalConf {
 	this := BastionGlobalConf{}
 	return &this
+}
+
+// GetAllowedAccessIds returns the AllowedAccessIds field value if set, zero value otherwise.
+func (o *BastionGlobalConf) GetAllowedAccessIds() []string {
+	if o == nil || IsNil(o.AllowedAccessIds) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedAccessIds
+}
+
+// GetAllowedAccessIdsOk returns a tuple with the AllowedAccessIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BastionGlobalConf) GetAllowedAccessIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedAccessIds) {
+		return nil, false
+	}
+	return o.AllowedAccessIds, true
+}
+
+// HasAllowedAccessIds returns a boolean if a field has been set.
+func (o *BastionGlobalConf) HasAllowedAccessIds() bool {
+	if o != nil && !IsNil(o.AllowedAccessIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedAccessIds gets a reference to the given []string and assigns it to the AllowedAccessIds field.
+func (o *BastionGlobalConf) SetAllowedAccessIds(v []string) {
+	o.AllowedAccessIds = v
 }
 
 // GetAllowedBastionUrls returns the AllowedBastionUrls field value if set, zero value otherwise.
@@ -107,6 +143,38 @@ func (o *BastionGlobalConf) HasAllowedSshUrl() bool {
 // SetAllowedSshUrl gets a reference to the given string and assigns it to the AllowedSshUrl field.
 func (o *BastionGlobalConf) SetAllowedSshUrl(v string) {
 	o.AllowedSshUrl = &v
+}
+
+// GetBlockedAccessIds returns the BlockedAccessIds field value if set, zero value otherwise.
+func (o *BastionGlobalConf) GetBlockedAccessIds() []string {
+	if o == nil || IsNil(o.BlockedAccessIds) {
+		var ret []string
+		return ret
+	}
+	return o.BlockedAccessIds
+}
+
+// GetBlockedAccessIdsOk returns a tuple with the BlockedAccessIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BastionGlobalConf) GetBlockedAccessIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.BlockedAccessIds) {
+		return nil, false
+	}
+	return o.BlockedAccessIds, true
+}
+
+// HasBlockedAccessIds returns a boolean if a field has been set.
+func (o *BastionGlobalConf) HasBlockedAccessIds() bool {
+	if o != nil && !IsNil(o.BlockedAccessIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockedAccessIds gets a reference to the given []string and assigns it to the BlockedAccessIds field.
+func (o *BastionGlobalConf) SetBlockedAccessIds(v []string) {
+	o.BlockedAccessIds = v
 }
 
 // GetDefaultSessionTtlMinutes returns the DefaultSessionTtlMinutes field value if set, zero value otherwise.
@@ -247,11 +315,17 @@ func (o BastionGlobalConf) MarshalJSON() ([]byte, error) {
 
 func (o BastionGlobalConf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedAccessIds) {
+		toSerialize["allowed_access_ids"] = o.AllowedAccessIds
+	}
 	if !IsNil(o.AllowedBastionUrls) {
 		toSerialize["allowed_bastion_urls"] = o.AllowedBastionUrls
 	}
 	if !IsNil(o.AllowedSshUrl) {
 		toSerialize["allowed_ssh_url"] = o.AllowedSshUrl
+	}
+	if !IsNil(o.BlockedAccessIds) {
+		toSerialize["blocked_access_ids"] = o.BlockedAccessIds
 	}
 	if !IsNil(o.DefaultSessionTtlMinutes) {
 		toSerialize["default_session_ttl_minutes"] = o.DefaultSessionTtlMinutes

@@ -20,6 +20,7 @@ var _ MappedNullable = &AgenticRules{}
 
 // AgenticRules struct for AgenticRules
 type AgenticRules struct {
+	AllowedHosts *ARAAllowedHosts `json:"allowed_hosts,omitempty"`
 	// Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off.
 	Enabled *bool `json:"enabled,omitempty"`
 	InputRules []AgenticRule `json:"input_rules,omitempty"`
@@ -43,6 +44,38 @@ func NewAgenticRules() *AgenticRules {
 func NewAgenticRulesWithDefaults() *AgenticRules {
 	this := AgenticRules{}
 	return &this
+}
+
+// GetAllowedHosts returns the AllowedHosts field value if set, zero value otherwise.
+func (o *AgenticRules) GetAllowedHosts() ARAAllowedHosts {
+	if o == nil || IsNil(o.AllowedHosts) {
+		var ret ARAAllowedHosts
+		return ret
+	}
+	return *o.AllowedHosts
+}
+
+// GetAllowedHostsOk returns a tuple with the AllowedHosts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AgenticRules) GetAllowedHostsOk() (*ARAAllowedHosts, bool) {
+	if o == nil || IsNil(o.AllowedHosts) {
+		return nil, false
+	}
+	return o.AllowedHosts, true
+}
+
+// HasAllowedHosts returns a boolean if a field has been set.
+func (o *AgenticRules) HasAllowedHosts() bool {
+	if o != nil && !IsNil(o.AllowedHosts) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedHosts gets a reference to the given ARAAllowedHosts and assigns it to the AllowedHosts field.
+func (o *AgenticRules) SetAllowedHosts(v ARAAllowedHosts) {
+	o.AllowedHosts = &v
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -183,6 +216,9 @@ func (o AgenticRules) MarshalJSON() ([]byte, error) {
 
 func (o AgenticRules) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedHosts) {
+		toSerialize["allowed_hosts"] = o.AllowedHosts
+	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}

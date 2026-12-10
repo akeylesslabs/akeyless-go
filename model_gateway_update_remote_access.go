@@ -20,10 +20,22 @@ var _ MappedNullable = &GatewayUpdateRemoteAccess{}
 
 // GatewayUpdateRemoteAccess gatewayUpdateRemoteAccess is a command that update remote access config
 type GatewayUpdateRemoteAccess struct {
+	// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+	AllowAgentForwarding *string `json:"allow-agent-forwarding,omitempty"`
+	// Allow SSH port forwarding through the bastion [true/false]
+	AllowPortForwarding *string `json:"allow-port-forwarding,omitempty"`
+	// Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+	AllowedAccessIds []string `json:"allowed-access-ids,omitempty"`
 	// Specify a valid SSH-URL to tunnel to SSH session
 	AllowedSshUrl *string `json:"allowed-ssh-url,omitempty"`
 	// List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)
 	AllowedUrls *string `json:"allowed-urls,omitempty"`
+	// Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+	BlockedAccessIds []string `json:"blocked-access-ids,omitempty"`
+	// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+	CaptureKeystrokes *string `json:"capture-keystrokes,omitempty"`
+	// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+	CaptureOutput *string `json:"capture-output,omitempty"`
 	// Default session TTL in minutes
 	DefaultSessionTtlMinutes *string `json:"default-session-ttl-minutes,omitempty"`
 	// Specifies whether to show/hide if the session is currently recorded [true/false]
@@ -36,6 +48,10 @@ type GatewayUpdateRemoteAccess struct {
 	KeyboardLayout *string `json:"keyboard-layout,omitempty"`
 	// Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false]
 	LegacySshAlgorithm *string `json:"legacy-ssh-algorithm,omitempty"`
+	// An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+	MaskPatterns []string `json:"mask-patterns,omitempty"`
+	// Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+	MaskSecrets *string `json:"mask-secrets,omitempty"`
 	// Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
 	RdpTargetConfiguration *string `json:"rdp-target-configuration,omitempty"`
 	// Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
@@ -93,6 +109,102 @@ func NewGatewayUpdateRemoteAccessWithDefaults() *GatewayUpdateRemoteAccess {
 	var sshTargetConfiguration string = "use-existing"
 	this.SshTargetConfiguration = &sshTargetConfiguration
 	return &this
+}
+
+// GetAllowAgentForwarding returns the AllowAgentForwarding field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetAllowAgentForwarding() string {
+	if o == nil || IsNil(o.AllowAgentForwarding) {
+		var ret string
+		return ret
+	}
+	return *o.AllowAgentForwarding
+}
+
+// GetAllowAgentForwardingOk returns a tuple with the AllowAgentForwarding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetAllowAgentForwardingOk() (*string, bool) {
+	if o == nil || IsNil(o.AllowAgentForwarding) {
+		return nil, false
+	}
+	return o.AllowAgentForwarding, true
+}
+
+// HasAllowAgentForwarding returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasAllowAgentForwarding() bool {
+	if o != nil && !IsNil(o.AllowAgentForwarding) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowAgentForwarding gets a reference to the given string and assigns it to the AllowAgentForwarding field.
+func (o *GatewayUpdateRemoteAccess) SetAllowAgentForwarding(v string) {
+	o.AllowAgentForwarding = &v
+}
+
+// GetAllowPortForwarding returns the AllowPortForwarding field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetAllowPortForwarding() string {
+	if o == nil || IsNil(o.AllowPortForwarding) {
+		var ret string
+		return ret
+	}
+	return *o.AllowPortForwarding
+}
+
+// GetAllowPortForwardingOk returns a tuple with the AllowPortForwarding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetAllowPortForwardingOk() (*string, bool) {
+	if o == nil || IsNil(o.AllowPortForwarding) {
+		return nil, false
+	}
+	return o.AllowPortForwarding, true
+}
+
+// HasAllowPortForwarding returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasAllowPortForwarding() bool {
+	if o != nil && !IsNil(o.AllowPortForwarding) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowPortForwarding gets a reference to the given string and assigns it to the AllowPortForwarding field.
+func (o *GatewayUpdateRemoteAccess) SetAllowPortForwarding(v string) {
+	o.AllowPortForwarding = &v
+}
+
+// GetAllowedAccessIds returns the AllowedAccessIds field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetAllowedAccessIds() []string {
+	if o == nil || IsNil(o.AllowedAccessIds) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedAccessIds
+}
+
+// GetAllowedAccessIdsOk returns a tuple with the AllowedAccessIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetAllowedAccessIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedAccessIds) {
+		return nil, false
+	}
+	return o.AllowedAccessIds, true
+}
+
+// HasAllowedAccessIds returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasAllowedAccessIds() bool {
+	if o != nil && !IsNil(o.AllowedAccessIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedAccessIds gets a reference to the given []string and assigns it to the AllowedAccessIds field.
+func (o *GatewayUpdateRemoteAccess) SetAllowedAccessIds(v []string) {
+	o.AllowedAccessIds = v
 }
 
 // GetAllowedSshUrl returns the AllowedSshUrl field value if set, zero value otherwise.
@@ -157,6 +269,102 @@ func (o *GatewayUpdateRemoteAccess) HasAllowedUrls() bool {
 // SetAllowedUrls gets a reference to the given string and assigns it to the AllowedUrls field.
 func (o *GatewayUpdateRemoteAccess) SetAllowedUrls(v string) {
 	o.AllowedUrls = &v
+}
+
+// GetBlockedAccessIds returns the BlockedAccessIds field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetBlockedAccessIds() []string {
+	if o == nil || IsNil(o.BlockedAccessIds) {
+		var ret []string
+		return ret
+	}
+	return o.BlockedAccessIds
+}
+
+// GetBlockedAccessIdsOk returns a tuple with the BlockedAccessIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetBlockedAccessIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.BlockedAccessIds) {
+		return nil, false
+	}
+	return o.BlockedAccessIds, true
+}
+
+// HasBlockedAccessIds returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasBlockedAccessIds() bool {
+	if o != nil && !IsNil(o.BlockedAccessIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockedAccessIds gets a reference to the given []string and assigns it to the BlockedAccessIds field.
+func (o *GatewayUpdateRemoteAccess) SetBlockedAccessIds(v []string) {
+	o.BlockedAccessIds = v
+}
+
+// GetCaptureKeystrokes returns the CaptureKeystrokes field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetCaptureKeystrokes() string {
+	if o == nil || IsNil(o.CaptureKeystrokes) {
+		var ret string
+		return ret
+	}
+	return *o.CaptureKeystrokes
+}
+
+// GetCaptureKeystrokesOk returns a tuple with the CaptureKeystrokes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetCaptureKeystrokesOk() (*string, bool) {
+	if o == nil || IsNil(o.CaptureKeystrokes) {
+		return nil, false
+	}
+	return o.CaptureKeystrokes, true
+}
+
+// HasCaptureKeystrokes returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasCaptureKeystrokes() bool {
+	if o != nil && !IsNil(o.CaptureKeystrokes) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptureKeystrokes gets a reference to the given string and assigns it to the CaptureKeystrokes field.
+func (o *GatewayUpdateRemoteAccess) SetCaptureKeystrokes(v string) {
+	o.CaptureKeystrokes = &v
+}
+
+// GetCaptureOutput returns the CaptureOutput field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetCaptureOutput() string {
+	if o == nil || IsNil(o.CaptureOutput) {
+		var ret string
+		return ret
+	}
+	return *o.CaptureOutput
+}
+
+// GetCaptureOutputOk returns a tuple with the CaptureOutput field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetCaptureOutputOk() (*string, bool) {
+	if o == nil || IsNil(o.CaptureOutput) {
+		return nil, false
+	}
+	return o.CaptureOutput, true
+}
+
+// HasCaptureOutput returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasCaptureOutput() bool {
+	if o != nil && !IsNil(o.CaptureOutput) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptureOutput gets a reference to the given string and assigns it to the CaptureOutput field.
+func (o *GatewayUpdateRemoteAccess) SetCaptureOutput(v string) {
+	o.CaptureOutput = &v
 }
 
 // GetDefaultSessionTtlMinutes returns the DefaultSessionTtlMinutes field value if set, zero value otherwise.
@@ -351,6 +559,70 @@ func (o *GatewayUpdateRemoteAccess) SetLegacySshAlgorithm(v string) {
 	o.LegacySshAlgorithm = &v
 }
 
+// GetMaskPatterns returns the MaskPatterns field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetMaskPatterns() []string {
+	if o == nil || IsNil(o.MaskPatterns) {
+		var ret []string
+		return ret
+	}
+	return o.MaskPatterns
+}
+
+// GetMaskPatternsOk returns a tuple with the MaskPatterns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetMaskPatternsOk() ([]string, bool) {
+	if o == nil || IsNil(o.MaskPatterns) {
+		return nil, false
+	}
+	return o.MaskPatterns, true
+}
+
+// HasMaskPatterns returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasMaskPatterns() bool {
+	if o != nil && !IsNil(o.MaskPatterns) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaskPatterns gets a reference to the given []string and assigns it to the MaskPatterns field.
+func (o *GatewayUpdateRemoteAccess) SetMaskPatterns(v []string) {
+	o.MaskPatterns = v
+}
+
+// GetMaskSecrets returns the MaskSecrets field value if set, zero value otherwise.
+func (o *GatewayUpdateRemoteAccess) GetMaskSecrets() string {
+	if o == nil || IsNil(o.MaskSecrets) {
+		var ret string
+		return ret
+	}
+	return *o.MaskSecrets
+}
+
+// GetMaskSecretsOk returns a tuple with the MaskSecrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GatewayUpdateRemoteAccess) GetMaskSecretsOk() (*string, bool) {
+	if o == nil || IsNil(o.MaskSecrets) {
+		return nil, false
+	}
+	return o.MaskSecrets, true
+}
+
+// HasMaskSecrets returns a boolean if a field has been set.
+func (o *GatewayUpdateRemoteAccess) HasMaskSecrets() bool {
+	if o != nil && !IsNil(o.MaskSecrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaskSecrets gets a reference to the given string and assigns it to the MaskSecrets field.
+func (o *GatewayUpdateRemoteAccess) SetMaskSecrets(v string) {
+	o.MaskSecrets = &v
+}
+
 // GetRdpTargetConfiguration returns the RdpTargetConfiguration field value if set, zero value otherwise.
 func (o *GatewayUpdateRemoteAccess) GetRdpTargetConfiguration() string {
 	if o == nil || IsNil(o.RdpTargetConfiguration) {
@@ -489,11 +761,29 @@ func (o GatewayUpdateRemoteAccess) MarshalJSON() ([]byte, error) {
 
 func (o GatewayUpdateRemoteAccess) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowAgentForwarding) {
+		toSerialize["allow-agent-forwarding"] = o.AllowAgentForwarding
+	}
+	if !IsNil(o.AllowPortForwarding) {
+		toSerialize["allow-port-forwarding"] = o.AllowPortForwarding
+	}
+	if !IsNil(o.AllowedAccessIds) {
+		toSerialize["allowed-access-ids"] = o.AllowedAccessIds
+	}
 	if !IsNil(o.AllowedSshUrl) {
 		toSerialize["allowed-ssh-url"] = o.AllowedSshUrl
 	}
 	if !IsNil(o.AllowedUrls) {
 		toSerialize["allowed-urls"] = o.AllowedUrls
+	}
+	if !IsNil(o.BlockedAccessIds) {
+		toSerialize["blocked-access-ids"] = o.BlockedAccessIds
+	}
+	if !IsNil(o.CaptureKeystrokes) {
+		toSerialize["capture-keystrokes"] = o.CaptureKeystrokes
+	}
+	if !IsNil(o.CaptureOutput) {
+		toSerialize["capture-output"] = o.CaptureOutput
 	}
 	if !IsNil(o.DefaultSessionTtlMinutes) {
 		toSerialize["default-session-ttl-minutes"] = o.DefaultSessionTtlMinutes
@@ -512,6 +802,12 @@ func (o GatewayUpdateRemoteAccess) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LegacySshAlgorithm) {
 		toSerialize["legacy-ssh-algorithm"] = o.LegacySshAlgorithm
+	}
+	if !IsNil(o.MaskPatterns) {
+		toSerialize["mask-patterns"] = o.MaskPatterns
+	}
+	if !IsNil(o.MaskSecrets) {
+		toSerialize["mask-secrets"] = o.MaskSecrets
 	}
 	if !IsNil(o.RdpTargetConfiguration) {
 		toSerialize["rdp-target-configuration"] = o.RdpTargetConfiguration

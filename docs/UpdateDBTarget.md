@@ -35,7 +35,12 @@ Name | Type | Description | Notes
 **MongodbUriOptions** | Pointer to **string** | MongoDB server URI options | [optional] 
 **Name** | **string** | Target name | 
 **NewName** | Pointer to **string** | New target name | [optional] 
+**OracleFailoverTimeout** | Pointer to **int64** | Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host. | [optional] 
 **OracleServiceName** | Pointer to **string** | Oracle db service name | [optional] 
+**OracleStandbyHost** | Pointer to **string** | Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby. | [optional] 
+**OracleStandbyPort** | Pointer to **string** |  | [optional] [default to "the primary port). Requires --oracle-standby-host."]
+**OracleStandbyRemove** | Pointer to **bool** | Remove the standby and return the target to Single Host mode (update only). | [optional] 
+**OracleStandbyService** | Pointer to **string** |  | [optional] [default to "--oracle-service-name). Requires --oracle-standby-host."]
 **OracleWalletLoginType** | Pointer to **string** | Oracle Wallet login type (password/mtls) | [optional] 
 **OracleWalletP12FileData** | Pointer to **string** | Oracle wallet p12 file data in base64 | [optional] 
 **OracleWalletSsoFileData** | Pointer to **string** | Oracle wallet sso file data in base64 | [optional] 
@@ -833,6 +838,31 @@ SetNewName sets NewName field to given value.
 
 HasNewName returns a boolean if a field has been set.
 
+### GetOracleFailoverTimeout
+
+`func (o *UpdateDBTarget) GetOracleFailoverTimeout() int64`
+
+GetOracleFailoverTimeout returns the OracleFailoverTimeout field if non-nil, zero value otherwise.
+
+### GetOracleFailoverTimeoutOk
+
+`func (o *UpdateDBTarget) GetOracleFailoverTimeoutOk() (*int64, bool)`
+
+GetOracleFailoverTimeoutOk returns a tuple with the OracleFailoverTimeout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleFailoverTimeout
+
+`func (o *UpdateDBTarget) SetOracleFailoverTimeout(v int64)`
+
+SetOracleFailoverTimeout sets OracleFailoverTimeout field to given value.
+
+### HasOracleFailoverTimeout
+
+`func (o *UpdateDBTarget) HasOracleFailoverTimeout() bool`
+
+HasOracleFailoverTimeout returns a boolean if a field has been set.
+
 ### GetOracleServiceName
 
 `func (o *UpdateDBTarget) GetOracleServiceName() string`
@@ -857,6 +887,106 @@ SetOracleServiceName sets OracleServiceName field to given value.
 `func (o *UpdateDBTarget) HasOracleServiceName() bool`
 
 HasOracleServiceName returns a boolean if a field has been set.
+
+### GetOracleStandbyHost
+
+`func (o *UpdateDBTarget) GetOracleStandbyHost() string`
+
+GetOracleStandbyHost returns the OracleStandbyHost field if non-nil, zero value otherwise.
+
+### GetOracleStandbyHostOk
+
+`func (o *UpdateDBTarget) GetOracleStandbyHostOk() (*string, bool)`
+
+GetOracleStandbyHostOk returns a tuple with the OracleStandbyHost field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyHost
+
+`func (o *UpdateDBTarget) SetOracleStandbyHost(v string)`
+
+SetOracleStandbyHost sets OracleStandbyHost field to given value.
+
+### HasOracleStandbyHost
+
+`func (o *UpdateDBTarget) HasOracleStandbyHost() bool`
+
+HasOracleStandbyHost returns a boolean if a field has been set.
+
+### GetOracleStandbyPort
+
+`func (o *UpdateDBTarget) GetOracleStandbyPort() string`
+
+GetOracleStandbyPort returns the OracleStandbyPort field if non-nil, zero value otherwise.
+
+### GetOracleStandbyPortOk
+
+`func (o *UpdateDBTarget) GetOracleStandbyPortOk() (*string, bool)`
+
+GetOracleStandbyPortOk returns a tuple with the OracleStandbyPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyPort
+
+`func (o *UpdateDBTarget) SetOracleStandbyPort(v string)`
+
+SetOracleStandbyPort sets OracleStandbyPort field to given value.
+
+### HasOracleStandbyPort
+
+`func (o *UpdateDBTarget) HasOracleStandbyPort() bool`
+
+HasOracleStandbyPort returns a boolean if a field has been set.
+
+### GetOracleStandbyRemove
+
+`func (o *UpdateDBTarget) GetOracleStandbyRemove() bool`
+
+GetOracleStandbyRemove returns the OracleStandbyRemove field if non-nil, zero value otherwise.
+
+### GetOracleStandbyRemoveOk
+
+`func (o *UpdateDBTarget) GetOracleStandbyRemoveOk() (*bool, bool)`
+
+GetOracleStandbyRemoveOk returns a tuple with the OracleStandbyRemove field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyRemove
+
+`func (o *UpdateDBTarget) SetOracleStandbyRemove(v bool)`
+
+SetOracleStandbyRemove sets OracleStandbyRemove field to given value.
+
+### HasOracleStandbyRemove
+
+`func (o *UpdateDBTarget) HasOracleStandbyRemove() bool`
+
+HasOracleStandbyRemove returns a boolean if a field has been set.
+
+### GetOracleStandbyService
+
+`func (o *UpdateDBTarget) GetOracleStandbyService() string`
+
+GetOracleStandbyService returns the OracleStandbyService field if non-nil, zero value otherwise.
+
+### GetOracleStandbyServiceOk
+
+`func (o *UpdateDBTarget) GetOracleStandbyServiceOk() (*string, bool)`
+
+GetOracleStandbyServiceOk returns a tuple with the OracleStandbyService field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyService
+
+`func (o *UpdateDBTarget) SetOracleStandbyService(v string)`
+
+SetOracleStandbyService sets OracleStandbyService field to given value.
+
+### HasOracleStandbyService
+
+`func (o *UpdateDBTarget) HasOracleStandbyService() bool`
+
+HasOracleStandbyService returns a boolean if a field has been set.
 
 ### GetOracleWalletLoginType
 

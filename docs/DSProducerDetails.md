@@ -99,6 +99,7 @@ Name | Type | Description | Notes
 **ClusterMode** | Pointer to **bool** |  | [optional] 
 **ConnectionType** | Pointer to **string** |  | [optional] 
 **CreateSyncUrl** | Pointer to **string** |  | [optional] 
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **DbClientId** | Pointer to **string** |  | [optional] 
 **DbClientSecret** | Pointer to **string** |  | [optional] 
 **DbHostName** | Pointer to **string** |  | [optional] 
@@ -246,6 +247,7 @@ Name | Type | Description | Notes
 **OpenaiUrl** | Pointer to **string** |  | [optional] 
 **OracleCreationStatements** | Pointer to **string** |  | [optional] 
 **OracleRevocationStatements** | Pointer to **string** |  | [optional] 
+**OracleStandbyDetails** | Pointer to [**OracleStandbyDetails**](OracleStandbyDetails.md) |  | [optional] 
 **OracleWalletDetails** | Pointer to [**WalletDetails**](WalletDetails.md) |  | [optional] 
 **OrganizationId** | Pointer to **string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
@@ -2711,6 +2713,31 @@ SetCreateSyncUrl sets CreateSyncUrl field to given value.
 `func (o *DSProducerDetails) HasCreateSyncUrl() bool`
 
 HasCreateSyncUrl returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *DSProducerDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *DSProducerDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *DSProducerDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *DSProducerDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetDbClientId
 
@@ -6386,6 +6413,31 @@ SetOracleRevocationStatements sets OracleRevocationStatements field to given val
 `func (o *DSProducerDetails) HasOracleRevocationStatements() bool`
 
 HasOracleRevocationStatements returns a boolean if a field has been set.
+
+### GetOracleStandbyDetails
+
+`func (o *DSProducerDetails) GetOracleStandbyDetails() OracleStandbyDetails`
+
+GetOracleStandbyDetails returns the OracleStandbyDetails field if non-nil, zero value otherwise.
+
+### GetOracleStandbyDetailsOk
+
+`func (o *DSProducerDetails) GetOracleStandbyDetailsOk() (*OracleStandbyDetails, bool)`
+
+GetOracleStandbyDetailsOk returns a tuple with the OracleStandbyDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyDetails
+
+`func (o *DSProducerDetails) SetOracleStandbyDetails(v OracleStandbyDetails)`
+
+SetOracleStandbyDetails sets OracleStandbyDetails field to given value.
+
+### HasOracleStandbyDetails
+
+`func (o *DSProducerDetails) HasOracleStandbyDetails() bool`
+
+HasOracleStandbyDetails returns a boolean if a field has been set.
 
 ### GetOracleWalletDetails
 

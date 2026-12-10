@@ -22,6 +22,7 @@ var _ MappedNullable = &AliCloudTargetDetails{}
 type AliCloudTargetDetails struct {
 	AccessKey *string `json:"access_key,omitempty"`
 	AccessKeyId *string `json:"access_key_id,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	GwCloudIdentityExternalIdOpt *AWSGatewayCloudIdentityExternalIdOpt `json:"gw_cloud_identity_external_id_opt,omitempty"`
 	Region *string `json:"region,omitempty"`
 	SessionToken *string `json:"session_token,omitempty"`
@@ -107,6 +108,38 @@ func (o *AliCloudTargetDetails) HasAccessKeyId() bool {
 // SetAccessKeyId gets a reference to the given string and assigns it to the AccessKeyId field.
 func (o *AliCloudTargetDetails) SetAccessKeyId(v string) {
 	o.AccessKeyId = &v
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *AliCloudTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AliCloudTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *AliCloudTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *AliCloudTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetGwCloudIdentityExternalIdOpt returns the GwCloudIdentityExternalIdOpt field value if set, zero value otherwise.
@@ -252,6 +285,9 @@ func (o AliCloudTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AccessKeyId) {
 		toSerialize["access_key_id"] = o.AccessKeyId
+	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
 	}
 	if !IsNil(o.GwCloudIdentityExternalIdOpt) {
 		toSerialize["gw_cloud_identity_external_id_opt"] = o.GwCloudIdentityExternalIdOpt

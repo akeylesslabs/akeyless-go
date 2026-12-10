@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AllowedAccessIds** | Pointer to **[]string** | Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC | [optional] 
 **AllowedBastionUrls** | Pointer to **[]string** |  | [optional] 
 **AllowedSshUrl** | Pointer to **string** |  | [optional] 
+**BlockedAccessIds** | Pointer to **[]string** | Access IDs refused a Remote Access session, even when allowed | [optional] 
 **DefaultSessionTtlMinutes** | Pointer to **int64** |  | [optional] 
 **LegacySigningAlg** | Pointer to **bool** |  | [optional] 
 **RdpUsernameSubClaim** | Pointer to **string** |  | [optional] 
@@ -29,6 +31,31 @@ will change when the set of required properties is changed
 NewBastionGlobalConfWithDefaults instantiates a new BastionGlobalConf object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAllowedAccessIds
+
+`func (o *BastionGlobalConf) GetAllowedAccessIds() []string`
+
+GetAllowedAccessIds returns the AllowedAccessIds field if non-nil, zero value otherwise.
+
+### GetAllowedAccessIdsOk
+
+`func (o *BastionGlobalConf) GetAllowedAccessIdsOk() (*[]string, bool)`
+
+GetAllowedAccessIdsOk returns a tuple with the AllowedAccessIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowedAccessIds
+
+`func (o *BastionGlobalConf) SetAllowedAccessIds(v []string)`
+
+SetAllowedAccessIds sets AllowedAccessIds field to given value.
+
+### HasAllowedAccessIds
+
+`func (o *BastionGlobalConf) HasAllowedAccessIds() bool`
+
+HasAllowedAccessIds returns a boolean if a field has been set.
 
 ### GetAllowedBastionUrls
 
@@ -79,6 +106,31 @@ SetAllowedSshUrl sets AllowedSshUrl field to given value.
 `func (o *BastionGlobalConf) HasAllowedSshUrl() bool`
 
 HasAllowedSshUrl returns a boolean if a field has been set.
+
+### GetBlockedAccessIds
+
+`func (o *BastionGlobalConf) GetBlockedAccessIds() []string`
+
+GetBlockedAccessIds returns the BlockedAccessIds field if non-nil, zero value otherwise.
+
+### GetBlockedAccessIdsOk
+
+`func (o *BastionGlobalConf) GetBlockedAccessIdsOk() (*[]string, bool)`
+
+GetBlockedAccessIdsOk returns a tuple with the BlockedAccessIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBlockedAccessIds
+
+`func (o *BastionGlobalConf) SetBlockedAccessIds(v []string)`
+
+SetBlockedAccessIds sets BlockedAccessIds field to given value.
+
+### HasBlockedAccessIds
+
+`func (o *BastionGlobalConf) HasBlockedAccessIds() bool`
+
+HasBlockedAccessIds returns a boolean if a field has been set.
 
 ### GetDefaultSessionTtlMinutes
 

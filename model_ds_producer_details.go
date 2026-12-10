@@ -120,6 +120,7 @@ type DSProducerDetails struct {
 	ClusterMode *bool `json:"cluster_mode,omitempty"`
 	ConnectionType *string `json:"connection_type,omitempty"`
 	CreateSyncUrl *string `json:"create_sync_url,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	DbClientId *string `json:"db_client_id,omitempty"`
 	DbClientSecret *string `json:"db_client_secret,omitempty"`
 	DbHostName *string `json:"db_host_name,omitempty"`
@@ -288,6 +289,7 @@ type DSProducerDetails struct {
 	OpenaiUrl *string `json:"openai_url,omitempty"`
 	OracleCreationStatements *string `json:"oracle_creation_statements,omitempty"`
 	OracleRevocationStatements *string `json:"oracle_revocation_statements,omitempty"`
+	OracleStandbyDetails *OracleStandbyDetails `json:"oracle_standby_details,omitempty"`
 	OracleWalletDetails *WalletDetails `json:"oracle_wallet_details,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
 	Password *string `json:"password,omitempty"`
@@ -3424,6 +3426,38 @@ func (o *DSProducerDetails) HasCreateSyncUrl() bool {
 // SetCreateSyncUrl gets a reference to the given string and assigns it to the CreateSyncUrl field.
 func (o *DSProducerDetails) SetCreateSyncUrl(v string) {
 	o.CreateSyncUrl = &v
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *DSProducerDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DSProducerDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *DSProducerDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *DSProducerDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetDbClientId returns the DbClientId field value if set, zero value otherwise.
@@ -8130,6 +8164,38 @@ func (o *DSProducerDetails) SetOracleRevocationStatements(v string) {
 	o.OracleRevocationStatements = &v
 }
 
+// GetOracleStandbyDetails returns the OracleStandbyDetails field value if set, zero value otherwise.
+func (o *DSProducerDetails) GetOracleStandbyDetails() OracleStandbyDetails {
+	if o == nil || IsNil(o.OracleStandbyDetails) {
+		var ret OracleStandbyDetails
+		return ret
+	}
+	return *o.OracleStandbyDetails
+}
+
+// GetOracleStandbyDetailsOk returns a tuple with the OracleStandbyDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DSProducerDetails) GetOracleStandbyDetailsOk() (*OracleStandbyDetails, bool) {
+	if o == nil || IsNil(o.OracleStandbyDetails) {
+		return nil, false
+	}
+	return o.OracleStandbyDetails, true
+}
+
+// HasOracleStandbyDetails returns a boolean if a field has been set.
+func (o *DSProducerDetails) HasOracleStandbyDetails() bool {
+	if o != nil && !IsNil(o.OracleStandbyDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyDetails gets a reference to the given OracleStandbyDetails and assigns it to the OracleStandbyDetails field.
+func (o *DSProducerDetails) SetOracleStandbyDetails(v OracleStandbyDetails) {
+	o.OracleStandbyDetails = &v
+}
+
 // GetOracleWalletDetails returns the OracleWalletDetails field value if set, zero value otherwise.
 func (o *DSProducerDetails) GetOracleWalletDetails() WalletDetails {
 	if o == nil || IsNil(o.OracleWalletDetails) {
@@ -10697,6 +10763,9 @@ func (o DSProducerDetails) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CreateSyncUrl) {
 		toSerialize["create_sync_url"] = o.CreateSyncUrl
 	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.DbClientId) {
 		toSerialize["db_client_id"] = o.DbClientId
 	}
@@ -11137,6 +11206,9 @@ func (o DSProducerDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OracleRevocationStatements) {
 		toSerialize["oracle_revocation_statements"] = o.OracleRevocationStatements
+	}
+	if !IsNil(o.OracleStandbyDetails) {
+		toSerialize["oracle_standby_details"] = o.OracleStandbyDetails
 	}
 	if !IsNil(o.OracleWalletDetails) {
 		toSerialize["oracle_wallet_details"] = o.OracleWalletDetails

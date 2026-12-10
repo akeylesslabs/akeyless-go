@@ -20,6 +20,7 @@ var _ MappedNullable = &WebTargetDetails{}
 
 // WebTargetDetails struct for WebTargetDetails
 type WebTargetDetails struct {
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	Url *string `json:"url,omitempty"`
 }
 
@@ -38,6 +39,38 @@ func NewWebTargetDetails() *WebTargetDetails {
 func NewWebTargetDetailsWithDefaults() *WebTargetDetails {
 	this := WebTargetDetails{}
 	return &this
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *WebTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *WebTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *WebTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetUrl returns the Url field value if set, zero value otherwise.
@@ -82,6 +115,9 @@ func (o WebTargetDetails) MarshalJSON() ([]byte, error) {
 
 func (o WebTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}

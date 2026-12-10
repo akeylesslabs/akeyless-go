@@ -20,6 +20,7 @@ var _ MappedNullable = &F5BigIpTargetDetails{}
 
 // F5BigIpTargetDetails F5BigIpTargetDetails defines details related to connecting to an F5 BIG-IP appliance
 type F5BigIpTargetDetails struct {
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	// F5 password
 	Password *string `json:"password,omitempty"`
 	// F5 BIG-IP management URL
@@ -43,6 +44,38 @@ func NewF5BigIpTargetDetails() *F5BigIpTargetDetails {
 func NewF5BigIpTargetDetailsWithDefaults() *F5BigIpTargetDetails {
 	this := F5BigIpTargetDetails{}
 	return &this
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *F5BigIpTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *F5BigIpTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *F5BigIpTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *F5BigIpTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise.
@@ -151,6 +184,9 @@ func (o F5BigIpTargetDetails) MarshalJSON() ([]byte, error) {
 
 func (o F5BigIpTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password
 	}

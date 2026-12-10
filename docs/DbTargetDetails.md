@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **DbTenantId** | Pointer to **string** |  | [optional] 
 **DbUserName** | Pointer to **string** |  | [optional] 
 **EnableMtls** | Pointer to **bool** | (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB | [optional] 
+**OracleStandbyDetails** | Pointer to [**OracleStandbyDetails**](OracleStandbyDetails.md) |  | [optional] 
 **OracleWalletDetails** | Pointer to [**WalletDetails**](WalletDetails.md) |  | [optional] 
 **SfAccount** | Pointer to **string** |  | [optional] 
 **SkipServerNameValidation** | Pointer to **string** | (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \&quot;skip hostname validation\&quot;; MySQL treats empty as false. | [optional] 
@@ -522,6 +523,31 @@ SetEnableMtls sets EnableMtls field to given value.
 `func (o *DbTargetDetails) HasEnableMtls() bool`
 
 HasEnableMtls returns a boolean if a field has been set.
+
+### GetOracleStandbyDetails
+
+`func (o *DbTargetDetails) GetOracleStandbyDetails() OracleStandbyDetails`
+
+GetOracleStandbyDetails returns the OracleStandbyDetails field if non-nil, zero value otherwise.
+
+### GetOracleStandbyDetailsOk
+
+`func (o *DbTargetDetails) GetOracleStandbyDetailsOk() (*OracleStandbyDetails, bool)`
+
+GetOracleStandbyDetailsOk returns a tuple with the OracleStandbyDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleStandbyDetails
+
+`func (o *DbTargetDetails) SetOracleStandbyDetails(v OracleStandbyDetails)`
+
+SetOracleStandbyDetails sets OracleStandbyDetails field to given value.
+
+### HasOracleStandbyDetails
+
+`func (o *DbTargetDetails) HasOracleStandbyDetails() bool`
+
+HasOracleStandbyDetails returns a boolean if a field has been set.
 
 ### GetOracleWalletDetails
 

@@ -46,6 +46,7 @@ type DbTargetDetails struct {
 	DbUserName *string `json:"db_user_name,omitempty"`
 	// (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
 	EnableMtls *bool `json:"enable_mtls,omitempty"`
+	OracleStandbyDetails *OracleStandbyDetails `json:"oracle_standby_details,omitempty"`
 	OracleWalletDetails *WalletDetails `json:"oracle_wallet_details,omitempty"`
 	SfAccount *string `json:"sf_account,omitempty"`
 	// (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \"skip hostname validation\"; MySQL treats empty as false.
@@ -681,6 +682,38 @@ func (o *DbTargetDetails) SetEnableMtls(v bool) {
 	o.EnableMtls = &v
 }
 
+// GetOracleStandbyDetails returns the OracleStandbyDetails field value if set, zero value otherwise.
+func (o *DbTargetDetails) GetOracleStandbyDetails() OracleStandbyDetails {
+	if o == nil || IsNil(o.OracleStandbyDetails) {
+		var ret OracleStandbyDetails
+		return ret
+	}
+	return *o.OracleStandbyDetails
+}
+
+// GetOracleStandbyDetailsOk returns a tuple with the OracleStandbyDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DbTargetDetails) GetOracleStandbyDetailsOk() (*OracleStandbyDetails, bool) {
+	if o == nil || IsNil(o.OracleStandbyDetails) {
+		return nil, false
+	}
+	return o.OracleStandbyDetails, true
+}
+
+// HasOracleStandbyDetails returns a boolean if a field has been set.
+func (o *DbTargetDetails) HasOracleStandbyDetails() bool {
+	if o != nil && !IsNil(o.OracleStandbyDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyDetails gets a reference to the given OracleStandbyDetails and assigns it to the OracleStandbyDetails field.
+func (o *DbTargetDetails) SetOracleStandbyDetails(v OracleStandbyDetails) {
+	o.OracleStandbyDetails = &v
+}
+
 // GetOracleWalletDetails returns the OracleWalletDetails field value if set, zero value otherwise.
 func (o *DbTargetDetails) GetOracleWalletDetails() WalletDetails {
 	if o == nil || IsNil(o.OracleWalletDetails) {
@@ -907,6 +940,9 @@ func (o DbTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EnableMtls) {
 		toSerialize["enable_mtls"] = o.EnableMtls
+	}
+	if !IsNil(o.OracleStandbyDetails) {
+		toSerialize["oracle_standby_details"] = o.OracleStandbyDetails
 	}
 	if !IsNil(o.OracleWalletDetails) {
 		toSerialize["oracle_wallet_details"] = o.OracleWalletDetails

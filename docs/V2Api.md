@@ -9,6 +9,9 @@ Method | HTTP request | Description
 [**AccountCustomFieldGet**](V2Api.md#AccountCustomFieldGet) | **Post** /account-custom-field-get | Get an account custom field by ID.
 [**AccountCustomFieldList**](V2Api.md#AccountCustomFieldList) | **Post** /account-custom-field-list | List all account custom fields.
 [**AccountCustomFieldUpdate**](V2Api.md#AccountCustomFieldUpdate) | **Post** /account-custom-field-update | Update a custom field.
+[**AiConnectorAdd**](V2Api.md#AiConnectorAdd) | **Post** /ai-connector-add | 
+[**AiConnectorList**](V2Api.md#AiConnectorList) | **Post** /ai-connector-list | 
+[**AiConnectorRemove**](V2Api.md#AiConnectorRemove) | **Post** /ai-connector-remove | 
 [**AliasDetails**](V2Api.md#AliasDetails) | **Post** /alias-details | 
 [**AssocRoleAuthMethod**](V2Api.md#AssocRoleAuthMethod) | **Post** /assoc-role-am | 
 [**AssocTargetItem**](V2Api.md#AssocTargetItem) | **Post** /assoc-target-item | 
@@ -520,6 +523,7 @@ Method | HTTP request | Description
 [**TargetCreateF5BigIp**](V2Api.md#TargetCreateF5BigIp) | **Post** /target-create-f5-big-ip | 
 [**TargetCreateGcp**](V2Api.md#TargetCreateGcp) | **Post** /target-create-gcp | 
 [**TargetCreateGemini**](V2Api.md#TargetCreateGemini) | **Post** /target-create-gemini | 
+[**TargetCreateGenericACME**](V2Api.md#TargetCreateGenericACME) | **Post** /target-create-acme | 
 [**TargetCreateGithub**](V2Api.md#TargetCreateGithub) | **Post** /target-create-github | 
 [**TargetCreateGitlab**](V2Api.md#TargetCreateGitlab) | **Post** /target-create-gitlab | 
 [**TargetCreateGke**](V2Api.md#TargetCreateGke) | **Post** /target-create-gke | 
@@ -567,6 +571,7 @@ Method | HTTP request | Description
 [**TargetUpdateF5BigIp**](V2Api.md#TargetUpdateF5BigIp) | **Post** /target-update-f5-big-ip | 
 [**TargetUpdateGcp**](V2Api.md#TargetUpdateGcp) | **Post** /target-update-gcp | 
 [**TargetUpdateGemini**](V2Api.md#TargetUpdateGemini) | **Post** /target-update-gemini | 
+[**TargetUpdateGenericACME**](V2Api.md#TargetUpdateGenericACME) | **Post** /target-update-acme | 
 [**TargetUpdateGithub**](V2Api.md#TargetUpdateGithub) | **Post** /target-update-github | 
 [**TargetUpdateGitlab**](V2Api.md#TargetUpdateGitlab) | **Post** /target-update-gitlab | 
 [**TargetUpdateGke**](V2Api.md#TargetUpdateGke) | **Post** /target-update-gke | 
@@ -990,6 +995,198 @@ Name | Type | Description  | Notes
 ### Return type
 
 **map[string]interface{}**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AiConnectorAdd
+
+> AIConnectorOutput AiConnectorAdd(ctx).AiConnectorAdd(aiConnectorAdd).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/akeylesslabs/akeyless-go"
+)
+
+func main() {
+	aiConnectorAdd := *openapiclient.NewAiConnectorAdd("Name_example") // AiConnectorAdd | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V2Api.AiConnectorAdd(context.Background()).AiConnectorAdd(aiConnectorAdd).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V2Api.AiConnectorAdd``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AiConnectorAdd`: AIConnectorOutput
+	fmt.Fprintf(os.Stdout, "Response from `V2Api.AiConnectorAdd`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAiConnectorAddRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **aiConnectorAdd** | [**AiConnectorAdd**](AiConnectorAdd.md) |  | 
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AiConnectorList
+
+> ListItemsInPathOutput AiConnectorList(ctx).AiConnectorList(aiConnectorList).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/akeylesslabs/akeyless-go"
+)
+
+func main() {
+	aiConnectorList := *openapiclient.NewAiConnectorList() // AiConnectorList | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V2Api.AiConnectorList(context.Background()).AiConnectorList(aiConnectorList).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V2Api.AiConnectorList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AiConnectorList`: ListItemsInPathOutput
+	fmt.Fprintf(os.Stdout, "Response from `V2Api.AiConnectorList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAiConnectorListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **aiConnectorList** | [**AiConnectorList**](AiConnectorList.md) |  | 
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AiConnectorRemove
+
+> AIConnectorOutput AiConnectorRemove(ctx).AiConnectorRemove(aiConnectorRemove).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/akeylesslabs/akeyless-go"
+)
+
+func main() {
+	aiConnectorRemove := *openapiclient.NewAiConnectorRemove("Name_example") // AiConnectorRemove | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V2Api.AiConnectorRemove(context.Background()).AiConnectorRemove(aiConnectorRemove).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V2Api.AiConnectorRemove``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AiConnectorRemove`: AIConnectorOutput
+	fmt.Fprintf(os.Stdout, "Response from `V2Api.AiConnectorRemove`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAiConnectorRemoveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **aiConnectorRemove** | [**AiConnectorRemove**](AiConnectorRemove.md) |  | 
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
 
 ### Authorization
 
@@ -33686,6 +33883,70 @@ No authorization required
 [[Back to README]](../README.md)
 
 
+## TargetCreateGenericACME
+
+> TargetCreateOutput TargetCreateGenericACME(ctx).TargetCreateGenericACME(targetCreateGenericACME).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/akeylesslabs/akeyless-go"
+)
+
+func main() {
+	targetCreateGenericACME := *openapiclient.NewTargetCreateGenericACME("AcmeUrl_example", "Email_example", "Name_example") // TargetCreateGenericACME | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V2Api.TargetCreateGenericACME(context.Background()).TargetCreateGenericACME(targetCreateGenericACME).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V2Api.TargetCreateGenericACME``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TargetCreateGenericACME`: TargetCreateOutput
+	fmt.Fprintf(os.Stdout, "Response from `V2Api.TargetCreateGenericACME`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTargetCreateGenericACMERequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetCreateGenericACME** | [**TargetCreateGenericACME**](TargetCreateGenericACME.md) |  | 
+
+### Return type
+
+[**TargetCreateOutput**](TargetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## TargetCreateGithub
 
 > TargetCreateOutput TargetCreateGithub(ctx).TargetCreateGithub(targetCreateGithub).Execute()
@@ -36675,6 +36936,70 @@ Other parameters are passed through a pointer to a apiTargetUpdateGeminiRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **targetUpdateGemini** | [**TargetUpdateGemini**](TargetUpdateGemini.md) |  | 
+
+### Return type
+
+[**TargetUpdateOutput**](TargetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TargetUpdateGenericACME
+
+> TargetUpdateOutput TargetUpdateGenericACME(ctx).TargetUpdateGenericACME(targetUpdateGenericACME).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/akeylesslabs/akeyless-go"
+)
+
+func main() {
+	targetUpdateGenericACME := *openapiclient.NewTargetUpdateGenericACME("Name_example") // TargetUpdateGenericACME | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V2Api.TargetUpdateGenericACME(context.Background()).TargetUpdateGenericACME(targetUpdateGenericACME).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V2Api.TargetUpdateGenericACME``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TargetUpdateGenericACME`: TargetUpdateOutput
+	fmt.Fprintf(os.Stdout, "Response from `V2Api.TargetUpdateGenericACME`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTargetUpdateGenericACMERequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetUpdateGenericACME** | [**TargetUpdateGenericACME**](TargetUpdateGenericACME.md) |  | 
 
 ### Return type
 

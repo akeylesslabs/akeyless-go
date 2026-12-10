@@ -26,6 +26,8 @@ type TargetCreateAnthropic struct {
 	AnthropicUrl *string `json:"anthropic-url,omitempty"`
 	// API key for Anthropic
 	ApiKey *string `json:"api-key,omitempty"`
+	// Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+	ComplianceKey *string `json:"compliance-key,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	DeleteProtection *string `json:"delete_protection,omitempty"`
 	// Description of the object
@@ -54,7 +56,7 @@ type TargetCreateAnthropic struct {
 	WifAzureAudience *string `json:"wif-azure-audience,omitempty"`
 	// Federation rule ID (fdrl_...), required with use-gw-cloud-identity
 	WifFederationRuleId *string `json:"wif-federation-rule-id,omitempty"`
-	// Where the Gateway reads its identity token: file (default), gcp, aws or azure
+	// Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
 	WifIdentityTokenSource *string `json:"wif-identity-token-source,omitempty"`
 	// Anthropic organization ID (UUID), required with use-gw-cloud-identity
 	WifOrganizationId *string `json:"wif-organization-id,omitempty"`
@@ -154,6 +156,38 @@ func (o *TargetCreateAnthropic) HasApiKey() bool {
 // SetApiKey gets a reference to the given string and assigns it to the ApiKey field.
 func (o *TargetCreateAnthropic) SetApiKey(v string) {
 	o.ApiKey = &v
+}
+
+// GetComplianceKey returns the ComplianceKey field value if set, zero value otherwise.
+func (o *TargetCreateAnthropic) GetComplianceKey() string {
+	if o == nil || IsNil(o.ComplianceKey) {
+		var ret string
+		return ret
+	}
+	return *o.ComplianceKey
+}
+
+// GetComplianceKeyOk returns a tuple with the ComplianceKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TargetCreateAnthropic) GetComplianceKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.ComplianceKey) {
+		return nil, false
+	}
+	return o.ComplianceKey, true
+}
+
+// HasComplianceKey returns a boolean if a field has been set.
+func (o *TargetCreateAnthropic) HasComplianceKey() bool {
+	if o != nil && !IsNil(o.ComplianceKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetComplianceKey gets a reference to the given string and assigns it to the ComplianceKey field.
+func (o *TargetCreateAnthropic) SetComplianceKey(v string) {
+	o.ComplianceKey = &v
 }
 
 // GetDeleteProtection returns the DeleteProtection field value if set, zero value otherwise.
@@ -739,6 +773,9 @@ func (o TargetCreateAnthropic) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ApiKey) {
 		toSerialize["api-key"] = o.ApiKey
+	}
+	if !IsNil(o.ComplianceKey) {
+		toSerialize["compliance-key"] = o.ComplianceKey
 	}
 	if !IsNil(o.DeleteProtection) {
 		toSerialize["delete_protection"] = o.DeleteProtection

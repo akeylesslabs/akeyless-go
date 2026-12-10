@@ -21,6 +21,7 @@ var _ MappedNullable = &CreatePKICertIssuerOutput{}
 // CreatePKICertIssuerOutput struct for CreatePKICertIssuerOutput
 type CreatePKICertIssuerOutput struct {
 	Name *string `json:"name,omitempty"`
+	RaKeyName *string `json:"ra_key_name,omitempty"`
 }
 
 // NewCreatePKICertIssuerOutput instantiates a new CreatePKICertIssuerOutput object
@@ -72,6 +73,38 @@ func (o *CreatePKICertIssuerOutput) SetName(v string) {
 	o.Name = &v
 }
 
+// GetRaKeyName returns the RaKeyName field value if set, zero value otherwise.
+func (o *CreatePKICertIssuerOutput) GetRaKeyName() string {
+	if o == nil || IsNil(o.RaKeyName) {
+		var ret string
+		return ret
+	}
+	return *o.RaKeyName
+}
+
+// GetRaKeyNameOk returns a tuple with the RaKeyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePKICertIssuerOutput) GetRaKeyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.RaKeyName) {
+		return nil, false
+	}
+	return o.RaKeyName, true
+}
+
+// HasRaKeyName returns a boolean if a field has been set.
+func (o *CreatePKICertIssuerOutput) HasRaKeyName() bool {
+	if o != nil && !IsNil(o.RaKeyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetRaKeyName gets a reference to the given string and assigns it to the RaKeyName field.
+func (o *CreatePKICertIssuerOutput) SetRaKeyName(v string) {
+	o.RaKeyName = &v
+}
+
 func (o CreatePKICertIssuerOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -84,6 +117,9 @@ func (o CreatePKICertIssuerOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.RaKeyName) {
+		toSerialize["ra_key_name"] = o.RaKeyName
 	}
 	return toSerialize, nil
 }

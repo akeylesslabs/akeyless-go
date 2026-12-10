@@ -26,6 +26,7 @@ type Item struct {
 	AccessRequestStatus *string `json:"access_request_status,omitempty"`
 	AutoRotate *bool `json:"auto_rotate,omitempty"`
 	BastionDetails *BastionsList `json:"bastion_details,omitempty"`
+	CertIssuerScepRaKeyName *string `json:"cert_issuer_scep_ra_key_name,omitempty"`
 	CertIssuerSignerKeyName *string `json:"cert_issuer_signer_key_name,omitempty"`
 	CertificateIssueDetails *CertificateIssueInfo `json:"certificate_issue_details,omitempty"`
 	Certificates *string `json:"certificates,omitempty"`
@@ -64,6 +65,8 @@ type Item struct {
 	ProtectionKeyType *string `json:"protection_key_type,omitempty"`
 	PublicValue *string `json:"public_value,omitempty"`
 	RotationInterval *int64 `json:"rotation_interval,omitempty"`
+	// For rotated secrets with rotator type target: whether the protection key of the associated target's current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key
+	RotatorTargetWithCustomerFragment *bool `json:"rotator_target_with_customer_fragment,omitempty"`
 	SharedBy *RuleAssigner `json:"shared_by,omitempty"`
 	TargetVersions []TargetItemVersion `json:"target_versions,omitempty"`
 	// for USC item, hold rotated-secrets that are associated to him for rotated-secret, holds the associated USCs
@@ -246,6 +249,38 @@ func (o *Item) HasBastionDetails() bool {
 // SetBastionDetails gets a reference to the given BastionsList and assigns it to the BastionDetails field.
 func (o *Item) SetBastionDetails(v BastionsList) {
 	o.BastionDetails = &v
+}
+
+// GetCertIssuerScepRaKeyName returns the CertIssuerScepRaKeyName field value if set, zero value otherwise.
+func (o *Item) GetCertIssuerScepRaKeyName() string {
+	if o == nil || IsNil(o.CertIssuerScepRaKeyName) {
+		var ret string
+		return ret
+	}
+	return *o.CertIssuerScepRaKeyName
+}
+
+// GetCertIssuerScepRaKeyNameOk returns a tuple with the CertIssuerScepRaKeyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Item) GetCertIssuerScepRaKeyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CertIssuerScepRaKeyName) {
+		return nil, false
+	}
+	return o.CertIssuerScepRaKeyName, true
+}
+
+// HasCertIssuerScepRaKeyName returns a boolean if a field has been set.
+func (o *Item) HasCertIssuerScepRaKeyName() bool {
+	if o != nil && !IsNil(o.CertIssuerScepRaKeyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCertIssuerScepRaKeyName gets a reference to the given string and assigns it to the CertIssuerScepRaKeyName field.
+func (o *Item) SetCertIssuerScepRaKeyName(v string) {
+	o.CertIssuerScepRaKeyName = &v
 }
 
 // GetCertIssuerSignerKeyName returns the CertIssuerSignerKeyName field value if set, zero value otherwise.
@@ -1432,6 +1467,38 @@ func (o *Item) SetRotationInterval(v int64) {
 	o.RotationInterval = &v
 }
 
+// GetRotatorTargetWithCustomerFragment returns the RotatorTargetWithCustomerFragment field value if set, zero value otherwise.
+func (o *Item) GetRotatorTargetWithCustomerFragment() bool {
+	if o == nil || IsNil(o.RotatorTargetWithCustomerFragment) {
+		var ret bool
+		return ret
+	}
+	return *o.RotatorTargetWithCustomerFragment
+}
+
+// GetRotatorTargetWithCustomerFragmentOk returns a tuple with the RotatorTargetWithCustomerFragment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Item) GetRotatorTargetWithCustomerFragmentOk() (*bool, bool) {
+	if o == nil || IsNil(o.RotatorTargetWithCustomerFragment) {
+		return nil, false
+	}
+	return o.RotatorTargetWithCustomerFragment, true
+}
+
+// HasRotatorTargetWithCustomerFragment returns a boolean if a field has been set.
+func (o *Item) HasRotatorTargetWithCustomerFragment() bool {
+	if o != nil && !IsNil(o.RotatorTargetWithCustomerFragment) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotatorTargetWithCustomerFragment gets a reference to the given bool and assigns it to the RotatorTargetWithCustomerFragment field.
+func (o *Item) SetRotatorTargetWithCustomerFragment(v bool) {
+	o.RotatorTargetWithCustomerFragment = &v
+}
+
 // GetSharedBy returns the SharedBy field value if set, zero value otherwise.
 func (o *Item) GetSharedBy() RuleAssigner {
 	if o == nil || IsNil(o.SharedBy) {
@@ -1585,6 +1652,9 @@ func (o Item) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BastionDetails) {
 		toSerialize["bastion_details"] = o.BastionDetails
 	}
+	if !IsNil(o.CertIssuerScepRaKeyName) {
+		toSerialize["cert_issuer_scep_ra_key_name"] = o.CertIssuerScepRaKeyName
+	}
 	if !IsNil(o.CertIssuerSignerKeyName) {
 		toSerialize["cert_issuer_signer_key_name"] = o.CertIssuerSignerKeyName
 	}
@@ -1695,6 +1765,9 @@ func (o Item) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RotationInterval) {
 		toSerialize["rotation_interval"] = o.RotationInterval
+	}
+	if !IsNil(o.RotatorTargetWithCustomerFragment) {
+		toSerialize["rotator_target_with_customer_fragment"] = o.RotatorTargetWithCustomerFragment
 	}
 	if !IsNil(o.SharedBy) {
 		toSerialize["shared_by"] = o.SharedBy

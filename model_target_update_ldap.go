@@ -26,6 +26,8 @@ type TargetUpdateLdap struct {
 	BindDn string `json:"bind-dn"`
 	// Bind DN Password
 	BindDnPassword string `json:"bind-dn-password"`
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	DeleteProtection *string `json:"delete_protection,omitempty"`
 	// Description of the object
@@ -137,6 +139,38 @@ func (o *TargetUpdateLdap) GetBindDnPasswordOk() (*string, bool) {
 // SetBindDnPassword sets field value
 func (o *TargetUpdateLdap) SetBindDnPassword(v string) {
 	o.BindDnPassword = v
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *TargetUpdateLdap) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TargetUpdateLdap) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *TargetUpdateLdap) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *TargetUpdateLdap) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDeleteProtection returns the DeleteProtection field value if set, zero value otherwise.
@@ -711,6 +745,9 @@ func (o TargetUpdateLdap) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["bind-dn"] = o.BindDn
 	toSerialize["bind-dn-password"] = o.BindDnPassword
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
+	}
 	if !IsNil(o.DeleteProtection) {
 		toSerialize["delete_protection"] = o.DeleteProtection
 	}

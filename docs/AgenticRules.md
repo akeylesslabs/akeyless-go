@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AllowedHosts** | Pointer to [**ARAAllowedHosts**](ARAAllowedHosts.md) |  | [optional] 
 **Enabled** | Pointer to **bool** | Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off. | [optional] 
 **InputRules** | Pointer to [**[]AgenticRule**](AgenticRule.md) |  | [optional] 
 **OutputRules** | Pointer to [**[]AgenticRule**](AgenticRule.md) |  | [optional] 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewAgenticRulesWithDefaults instantiates a new AgenticRules object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAllowedHosts
+
+`func (o *AgenticRules) GetAllowedHosts() ARAAllowedHosts`
+
+GetAllowedHosts returns the AllowedHosts field if non-nil, zero value otherwise.
+
+### GetAllowedHostsOk
+
+`func (o *AgenticRules) GetAllowedHostsOk() (*ARAAllowedHosts, bool)`
+
+GetAllowedHostsOk returns a tuple with the AllowedHosts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowedHosts
+
+`func (o *AgenticRules) SetAllowedHosts(v ARAAllowedHosts)`
+
+SetAllowedHosts sets AllowedHosts field to given value.
+
+### HasAllowedHosts
+
+`func (o *AgenticRules) HasAllowedHosts() bool`
+
+HasAllowedHosts returns a boolean if a field has been set.
 
 ### GetEnabled
 

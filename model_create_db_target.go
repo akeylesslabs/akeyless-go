@@ -76,8 +76,16 @@ type CreateDBTarget struct {
 	MongodbUriOptions *string `json:"mongodb-uri-options,omitempty"`
 	// Target name
 	Name string `json:"name"`
+	// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+	OracleFailoverTimeout *int64 `json:"oracle-failover-timeout,omitempty"`
 	// Oracle db service name
 	OracleServiceName *string `json:"oracle-service-name,omitempty"`
+	// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+	OracleStandbyHost *string `json:"oracle-standby-host,omitempty"`
+	OracleStandbyPort *string `json:"oracle-standby-port,omitempty"`
+	// Remove the standby and return the target to Single Host mode (update only).
+	OracleStandbyRemove *bool `json:"oracle-standby-remove,omitempty"`
+	OracleStandbyService *string `json:"oracle-standby-service,omitempty"`
 	// Oracle Wallet login type (password/mtls)
 	OracleWalletLoginType *string `json:"oracle-wallet-login-type,omitempty"`
 	// Oracle wallet p12 file data in base64
@@ -121,6 +129,10 @@ func NewCreateDBTarget(connectionType string, dbType string, name string) *Creat
 	var json bool = false
 	this.Json = &json
 	this.Name = name
+	var oracleStandbyPort string = "the primary port). Requires --oracle-standby-host."
+	this.OracleStandbyPort = &oracleStandbyPort
+	var oracleStandbyService string = "--oracle-service-name). Requires --oracle-standby-host."
+	this.OracleStandbyService = &oracleStandbyService
 	var ssl bool = false
 	this.Ssl = &ssl
 	return &this
@@ -135,6 +147,10 @@ func NewCreateDBTargetWithDefaults() *CreateDBTarget {
 	this.ConnectionType = connectionType
 	var json bool = false
 	this.Json = &json
+	var oracleStandbyPort string = "the primary port). Requires --oracle-standby-host."
+	this.OracleStandbyPort = &oracleStandbyPort
+	var oracleStandbyService string = "--oracle-service-name). Requires --oracle-standby-host."
+	this.OracleStandbyService = &oracleStandbyService
 	var ssl bool = false
 	this.Ssl = &ssl
 	return &this
@@ -1044,6 +1060,38 @@ func (o *CreateDBTarget) SetName(v string) {
 	o.Name = v
 }
 
+// GetOracleFailoverTimeout returns the OracleFailoverTimeout field value if set, zero value otherwise.
+func (o *CreateDBTarget) GetOracleFailoverTimeout() int64 {
+	if o == nil || IsNil(o.OracleFailoverTimeout) {
+		var ret int64
+		return ret
+	}
+	return *o.OracleFailoverTimeout
+}
+
+// GetOracleFailoverTimeoutOk returns a tuple with the OracleFailoverTimeout field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDBTarget) GetOracleFailoverTimeoutOk() (*int64, bool) {
+	if o == nil || IsNil(o.OracleFailoverTimeout) {
+		return nil, false
+	}
+	return o.OracleFailoverTimeout, true
+}
+
+// HasOracleFailoverTimeout returns a boolean if a field has been set.
+func (o *CreateDBTarget) HasOracleFailoverTimeout() bool {
+	if o != nil && !IsNil(o.OracleFailoverTimeout) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleFailoverTimeout gets a reference to the given int64 and assigns it to the OracleFailoverTimeout field.
+func (o *CreateDBTarget) SetOracleFailoverTimeout(v int64) {
+	o.OracleFailoverTimeout = &v
+}
+
 // GetOracleServiceName returns the OracleServiceName field value if set, zero value otherwise.
 func (o *CreateDBTarget) GetOracleServiceName() string {
 	if o == nil || IsNil(o.OracleServiceName) {
@@ -1074,6 +1122,134 @@ func (o *CreateDBTarget) HasOracleServiceName() bool {
 // SetOracleServiceName gets a reference to the given string and assigns it to the OracleServiceName field.
 func (o *CreateDBTarget) SetOracleServiceName(v string) {
 	o.OracleServiceName = &v
+}
+
+// GetOracleStandbyHost returns the OracleStandbyHost field value if set, zero value otherwise.
+func (o *CreateDBTarget) GetOracleStandbyHost() string {
+	if o == nil || IsNil(o.OracleStandbyHost) {
+		var ret string
+		return ret
+	}
+	return *o.OracleStandbyHost
+}
+
+// GetOracleStandbyHostOk returns a tuple with the OracleStandbyHost field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDBTarget) GetOracleStandbyHostOk() (*string, bool) {
+	if o == nil || IsNil(o.OracleStandbyHost) {
+		return nil, false
+	}
+	return o.OracleStandbyHost, true
+}
+
+// HasOracleStandbyHost returns a boolean if a field has been set.
+func (o *CreateDBTarget) HasOracleStandbyHost() bool {
+	if o != nil && !IsNil(o.OracleStandbyHost) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyHost gets a reference to the given string and assigns it to the OracleStandbyHost field.
+func (o *CreateDBTarget) SetOracleStandbyHost(v string) {
+	o.OracleStandbyHost = &v
+}
+
+// GetOracleStandbyPort returns the OracleStandbyPort field value if set, zero value otherwise.
+func (o *CreateDBTarget) GetOracleStandbyPort() string {
+	if o == nil || IsNil(o.OracleStandbyPort) {
+		var ret string
+		return ret
+	}
+	return *o.OracleStandbyPort
+}
+
+// GetOracleStandbyPortOk returns a tuple with the OracleStandbyPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDBTarget) GetOracleStandbyPortOk() (*string, bool) {
+	if o == nil || IsNil(o.OracleStandbyPort) {
+		return nil, false
+	}
+	return o.OracleStandbyPort, true
+}
+
+// HasOracleStandbyPort returns a boolean if a field has been set.
+func (o *CreateDBTarget) HasOracleStandbyPort() bool {
+	if o != nil && !IsNil(o.OracleStandbyPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyPort gets a reference to the given string and assigns it to the OracleStandbyPort field.
+func (o *CreateDBTarget) SetOracleStandbyPort(v string) {
+	o.OracleStandbyPort = &v
+}
+
+// GetOracleStandbyRemove returns the OracleStandbyRemove field value if set, zero value otherwise.
+func (o *CreateDBTarget) GetOracleStandbyRemove() bool {
+	if o == nil || IsNil(o.OracleStandbyRemove) {
+		var ret bool
+		return ret
+	}
+	return *o.OracleStandbyRemove
+}
+
+// GetOracleStandbyRemoveOk returns a tuple with the OracleStandbyRemove field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDBTarget) GetOracleStandbyRemoveOk() (*bool, bool) {
+	if o == nil || IsNil(o.OracleStandbyRemove) {
+		return nil, false
+	}
+	return o.OracleStandbyRemove, true
+}
+
+// HasOracleStandbyRemove returns a boolean if a field has been set.
+func (o *CreateDBTarget) HasOracleStandbyRemove() bool {
+	if o != nil && !IsNil(o.OracleStandbyRemove) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyRemove gets a reference to the given bool and assigns it to the OracleStandbyRemove field.
+func (o *CreateDBTarget) SetOracleStandbyRemove(v bool) {
+	o.OracleStandbyRemove = &v
+}
+
+// GetOracleStandbyService returns the OracleStandbyService field value if set, zero value otherwise.
+func (o *CreateDBTarget) GetOracleStandbyService() string {
+	if o == nil || IsNil(o.OracleStandbyService) {
+		var ret string
+		return ret
+	}
+	return *o.OracleStandbyService
+}
+
+// GetOracleStandbyServiceOk returns a tuple with the OracleStandbyService field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDBTarget) GetOracleStandbyServiceOk() (*string, bool) {
+	if o == nil || IsNil(o.OracleStandbyService) {
+		return nil, false
+	}
+	return o.OracleStandbyService, true
+}
+
+// HasOracleStandbyService returns a boolean if a field has been set.
+func (o *CreateDBTarget) HasOracleStandbyService() bool {
+	if o != nil && !IsNil(o.OracleStandbyService) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleStandbyService gets a reference to the given string and assigns it to the OracleStandbyService field.
+func (o *CreateDBTarget) SetOracleStandbyService(v string) {
+	o.OracleStandbyService = &v
 }
 
 // GetOracleWalletLoginType returns the OracleWalletLoginType field value if set, zero value otherwise.
@@ -1679,8 +1855,23 @@ func (o CreateDBTarget) ToMap() (map[string]interface{}, error) {
 		toSerialize["mongodb-uri-options"] = o.MongodbUriOptions
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.OracleFailoverTimeout) {
+		toSerialize["oracle-failover-timeout"] = o.OracleFailoverTimeout
+	}
 	if !IsNil(o.OracleServiceName) {
 		toSerialize["oracle-service-name"] = o.OracleServiceName
+	}
+	if !IsNil(o.OracleStandbyHost) {
+		toSerialize["oracle-standby-host"] = o.OracleStandbyHost
+	}
+	if !IsNil(o.OracleStandbyPort) {
+		toSerialize["oracle-standby-port"] = o.OracleStandbyPort
+	}
+	if !IsNil(o.OracleStandbyRemove) {
+		toSerialize["oracle-standby-remove"] = o.OracleStandbyRemove
+	}
+	if !IsNil(o.OracleStandbyService) {
+		toSerialize["oracle-standby-service"] = o.OracleStandbyService
 	}
 	if !IsNil(o.OracleWalletLoginType) {
 		toSerialize["oracle-wallet-login-type"] = o.OracleWalletLoginType

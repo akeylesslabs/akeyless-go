@@ -22,6 +22,7 @@ var _ MappedNullable = &SSHTargetDetails{}
 type SSHTargetDetails struct {
 	// AuthType is a non-secret auth indication (password | private_key). Prefer Target.Attributes[auth_type] for list responses; this field may be populated on get-target-details for convenience.
 	AuthType *string `json:"auth_type,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	Host *string `json:"host,omitempty"`
 	Password *string `json:"password,omitempty"`
 	Port *string `json:"port,omitempty"`
@@ -77,6 +78,38 @@ func (o *SSHTargetDetails) HasAuthType() bool {
 // SetAuthType gets a reference to the given string and assigns it to the AuthType field.
 func (o *SSHTargetDetails) SetAuthType(v string) {
 	o.AuthType = &v
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *SSHTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SSHTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *SSHTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *SSHTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetHost returns the Host field value if set, zero value otherwise.
@@ -283,6 +316,9 @@ func (o SSHTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AuthType) {
 		toSerialize["auth_type"] = o.AuthType
+	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
 	}
 	if !IsNil(o.Host) {
 		toSerialize["host"] = o.Host

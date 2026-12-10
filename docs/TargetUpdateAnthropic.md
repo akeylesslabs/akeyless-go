@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AnthropicUrl** | Pointer to **string** | Base URL of the Anthropic API | [optional] [default to "https://api.anthropic.com"]
 **ApiKey** | Pointer to **string** | API key for Anthropic | [optional] 
+**ComplianceKey** | Pointer to **string** | Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity | [optional] 
 **DeleteProtection** | Pointer to **string** | Protection from accidental deletion of this object [true/false] | [optional] 
 **Description** | Pointer to **string** | Description of the object | [optional] [default to "default_comment"]
 **Json** | Pointer to **bool** | Set output format to JSON | [optional] [default to false]
@@ -23,7 +24,7 @@ Name | Type | Description | Notes
 **UseGwCloudIdentity** | Pointer to **bool** | Use the Gateway&#39;s cloud identity (Anthropic Workload Identity Federation) instead of an API key | [optional] 
 **WifAzureAudience** | Pointer to **string** | Identifier URI (api://&lt;app-id&gt;) of the Entra app registration for the Claude API audience, required with the azure source | [optional] 
 **WifFederationRuleId** | Pointer to **string** | Federation rule ID (fdrl_...), required with use-gw-cloud-identity | [optional] 
-**WifIdentityTokenSource** | Pointer to **string** | Where the Gateway reads its identity token: file (default), gcp, aws or azure | [optional] 
+**WifIdentityTokenSource** | Pointer to **string** | Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure | [optional] 
 **WifOrganizationId** | Pointer to **string** | Anthropic organization ID (UUID), required with use-gw-cloud-identity | [optional] 
 **WifServiceAccountId** | Pointer to **string** | Claude service account ID (svac_...), required with use-gw-cloud-identity | [optional] 
 **WifWorkspaceId** | Pointer to **string** | Workspace ID (wrkspc_...), needed only when the federation rule covers more than one workspace | [optional] 
@@ -96,6 +97,31 @@ SetApiKey sets ApiKey field to given value.
 `func (o *TargetUpdateAnthropic) HasApiKey() bool`
 
 HasApiKey returns a boolean if a field has been set.
+
+### GetComplianceKey
+
+`func (o *TargetUpdateAnthropic) GetComplianceKey() string`
+
+GetComplianceKey returns the ComplianceKey field if non-nil, zero value otherwise.
+
+### GetComplianceKeyOk
+
+`func (o *TargetUpdateAnthropic) GetComplianceKeyOk() (*string, bool)`
+
+GetComplianceKeyOk returns a tuple with the ComplianceKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComplianceKey
+
+`func (o *TargetUpdateAnthropic) SetComplianceKey(v string)`
+
+SetComplianceKey sets ComplianceKey field to given value.
+
+### HasComplianceKey
+
+`func (o *TargetUpdateAnthropic) HasComplianceKey() bool`
+
+HasComplianceKey returns a boolean if a field has been set.
 
 ### GetDeleteProtection
 

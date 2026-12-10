@@ -23,7 +23,7 @@ var _ MappedNullable = &DynamicSecretCreateGcp{}
 // DynamicSecretCreateGcp dynamicSecretCreateGcp is a command that creates a GCP dynamic secret
 type DynamicSecretCreateGcp struct {
 	AccessType *string `json:"access-type,omitempty"`
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	AraEnabled *bool `json:"ara-enabled,omitempty"`
 	// Customize how temporary usernames are generated using go template
 	CustomUsernameTemplate *string `json:"custom-username-template,omitempty"`
@@ -31,9 +31,9 @@ type DynamicSecretCreateGcp struct {
 	DeleteProtection *string `json:"delete_protection,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	EnableAgenticRuntimeAuthority *bool `json:"enable-agentic-runtime-authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	EnableAiQuorum *bool `json:"enable-ai-quorum,omitempty"`
 	// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
 	FixedUserClaimKeyname *string `json:"fixed-user-claim-keyname,omitempty"`
@@ -48,7 +48,7 @@ type DynamicSecretCreateGcp struct {
 	GcpSaEmail *string `json:"gcp-sa-email,omitempty"`
 	// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
 	GcpTokenScopes *string `json:"gcp-token-scopes,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	InputRule []string `json:"input-rule,omitempty"`
 	// Additional custom fields to associate with the item
 	ItemCustomFields *map[string]string `json:"item-custom-fields,omitempty"`
@@ -56,7 +56,7 @@ type DynamicSecretCreateGcp struct {
 	Json *bool `json:"json,omitempty"`
 	// Dynamic secret name
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	OutputRule []string `json:"output-rule,omitempty"`
 	// Dynamic producer encryption key
 	ProducerEncryptionKeyName *string `json:"producer-encryption-key-name,omitempty"`

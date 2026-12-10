@@ -22,6 +22,8 @@ var _ MappedNullable = &UpdateSSHTarget{}
 
 // UpdateSSHTarget updateSSHTarget is a command that updates an existing target. [Deprecated: Use target-update-ssh command]
 type UpdateSSHTarget struct {
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
 	// SSH host name
@@ -88,6 +90,38 @@ func NewUpdateSSHTargetWithDefaults() *UpdateSSHTarget {
 	var port string = "22"
 	this.Port = &port
 	return &this
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *UpdateSSHTarget) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSSHTarget) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *UpdateSSHTarget) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *UpdateSSHTarget) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -700,6 +734,9 @@ func (o UpdateSSHTarget) MarshalJSON() ([]byte, error) {
 
 func (o UpdateSSHTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClusterId** | Pointer to **string** |  | [optional] 
+**DeploymentLocked** | Pointer to **[]string** | Remote Access settings that a bastion&#39;s deployment configuration fixes, as paths in this config, shown read only. Ignored on update | [optional] 
 **DesktopApp** | Pointer to [**SraDesktopAppConf**](SraDesktopAppConf.md) |  | [optional] 
 **GatorClusterId** | Pointer to **int64** |  | [optional] 
 **Global** | Pointer to [**BastionGlobalConf**](BastionGlobalConf.md) |  | [optional] 
@@ -54,6 +55,31 @@ SetClusterId sets ClusterId field to given value.
 `func (o *BastionConfigReplyObj) HasClusterId() bool`
 
 HasClusterId returns a boolean if a field has been set.
+
+### GetDeploymentLocked
+
+`func (o *BastionConfigReplyObj) GetDeploymentLocked() []string`
+
+GetDeploymentLocked returns the DeploymentLocked field if non-nil, zero value otherwise.
+
+### GetDeploymentLockedOk
+
+`func (o *BastionConfigReplyObj) GetDeploymentLockedOk() (*[]string, bool)`
+
+GetDeploymentLockedOk returns a tuple with the DeploymentLocked field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeploymentLocked
+
+`func (o *BastionConfigReplyObj) SetDeploymentLocked(v []string)`
+
+SetDeploymentLocked sets DeploymentLocked field to given value.
+
+### HasDeploymentLocked
+
+`func (o *BastionConfigReplyObj) HasDeploymentLocked() bool`
+
+HasDeploymentLocked returns a boolean if a field has been set.
 
 ### GetDesktopApp
 

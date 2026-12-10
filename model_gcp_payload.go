@@ -21,6 +21,7 @@ var _ MappedNullable = &GCPPayload{}
 // GCPPayload struct for GCPPayload
 type GCPPayload struct {
 	GcpCredentialsJson *string `json:"gcp_credentials_json,omitempty"`
+	GcpTargetId *int64 `json:"gcp_target_id,omitempty"`
 	ProjectId *string `json:"project_id,omitempty"`
 	UseGwCloudIdentity *bool `json:"use_gw_cloud_identity,omitempty"`
 }
@@ -72,6 +73,38 @@ func (o *GCPPayload) HasGcpCredentialsJson() bool {
 // SetGcpCredentialsJson gets a reference to the given string and assigns it to the GcpCredentialsJson field.
 func (o *GCPPayload) SetGcpCredentialsJson(v string) {
 	o.GcpCredentialsJson = &v
+}
+
+// GetGcpTargetId returns the GcpTargetId field value if set, zero value otherwise.
+func (o *GCPPayload) GetGcpTargetId() int64 {
+	if o == nil || IsNil(o.GcpTargetId) {
+		var ret int64
+		return ret
+	}
+	return *o.GcpTargetId
+}
+
+// GetGcpTargetIdOk returns a tuple with the GcpTargetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GCPPayload) GetGcpTargetIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.GcpTargetId) {
+		return nil, false
+	}
+	return o.GcpTargetId, true
+}
+
+// HasGcpTargetId returns a boolean if a field has been set.
+func (o *GCPPayload) HasGcpTargetId() bool {
+	if o != nil && !IsNil(o.GcpTargetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpTargetId gets a reference to the given int64 and assigns it to the GcpTargetId field.
+func (o *GCPPayload) SetGcpTargetId(v int64) {
+	o.GcpTargetId = &v
 }
 
 // GetProjectId returns the ProjectId field value if set, zero value otherwise.
@@ -150,6 +183,9 @@ func (o GCPPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.GcpCredentialsJson) {
 		toSerialize["gcp_credentials_json"] = o.GcpCredentialsJson
+	}
+	if !IsNil(o.GcpTargetId) {
+		toSerialize["gcp_target_id"] = o.GcpTargetId
 	}
 	if !IsNil(o.ProjectId) {
 		toSerialize["project_id"] = o.ProjectId

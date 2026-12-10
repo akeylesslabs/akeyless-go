@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Accessibility** | Pointer to **string** | for personal password manager | [optional] [default to "regular"]
-**CustomField** | Pointer to **map[string]string** | For Password Management use, additional fields | [optional] 
+**CustomField** | Pointer to **map[string]string** | Additional fields, for type &#39;password&#39; or for a json/key-value format secret | [optional] 
 **Format** | Pointer to **string** | Secret format [text/json/key-value] (relevant only for type &#39;generic&#39;) | [optional] [default to "text"]
 **InjectUrl** | Pointer to **[]string** | For Password Management use, reflect the website context | [optional] 
 **Json** | Pointer to **bool** | Set output format to JSON | [optional] [default to false]

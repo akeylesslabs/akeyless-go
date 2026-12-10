@@ -22,13 +22,15 @@ var _ MappedNullable = &AnthropicTargetDetails{}
 type AnthropicTargetDetails struct {
 	AnthropicUrl *string `json:"anthropic_url,omitempty"`
 	ApiKey *string `json:"api_key,omitempty"`
+	// ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai > Organization settings > API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.
+	ComplianceKey *string `json:"compliance_key,omitempty"`
 	// UseGatewayCloudIdentity authenticates with Anthropic Workload Identity Federation instead of ApiKey: the Gateway exchanges its own identity token for a short-lived Anthropic access token. ApiKey must be empty. See go/src/targets/llm/anthropic_wif_client.go.
 	UseGwCloudIdentity *bool `json:"use_gw_cloud_identity,omitempty"`
 	// WIFAzureAudience is the identifier URI (api://<app-id>) of the Entra app registration that represents the Claude API audience. Required with the azure source, empty with every other source.
 	WifAzureAudience *string `json:"wif_azure_audience,omitempty"`
 	// WIFFederationRuleID is the federation rule ID (fdrl_...).
 	WifFederationRuleId *string `json:"wif_federation_rule_id,omitempty"`
-	// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
+	// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway's own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
 	WifIdentityTokenSource *string `json:"wif_identity_token_source,omitempty"`
 	// WIFOrganizationID is the UUID of the Anthropic organization.
 	WifOrganizationId *string `json:"wif_organization_id,omitempty"`
@@ -117,6 +119,38 @@ func (o *AnthropicTargetDetails) HasApiKey() bool {
 // SetApiKey gets a reference to the given string and assigns it to the ApiKey field.
 func (o *AnthropicTargetDetails) SetApiKey(v string) {
 	o.ApiKey = &v
+}
+
+// GetComplianceKey returns the ComplianceKey field value if set, zero value otherwise.
+func (o *AnthropicTargetDetails) GetComplianceKey() string {
+	if o == nil || IsNil(o.ComplianceKey) {
+		var ret string
+		return ret
+	}
+	return *o.ComplianceKey
+}
+
+// GetComplianceKeyOk returns a tuple with the ComplianceKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnthropicTargetDetails) GetComplianceKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.ComplianceKey) {
+		return nil, false
+	}
+	return o.ComplianceKey, true
+}
+
+// HasComplianceKey returns a boolean if a field has been set.
+func (o *AnthropicTargetDetails) HasComplianceKey() bool {
+	if o != nil && !IsNil(o.ComplianceKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetComplianceKey gets a reference to the given string and assigns it to the ComplianceKey field.
+func (o *AnthropicTargetDetails) SetComplianceKey(v string) {
+	o.ComplianceKey = &v
 }
 
 // GetUseGwCloudIdentity returns the UseGwCloudIdentity field value if set, zero value otherwise.
@@ -358,6 +392,9 @@ func (o AnthropicTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ApiKey) {
 		toSerialize["api_key"] = o.ApiKey
+	}
+	if !IsNil(o.ComplianceKey) {
+		toSerialize["compliance_key"] = o.ComplianceKey
 	}
 	if !IsNil(o.UseGwCloudIdentity) {
 		toSerialize["use_gw_cloud_identity"] = o.UseGwCloudIdentity

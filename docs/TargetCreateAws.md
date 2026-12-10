@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessKey** | **string** | AWS secret access key | 
 **AccessKeyId** | **string** | AWS access key ID | 
+**CustomField** | Pointer to **map[string]string** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **DeleteProtection** | Pointer to **string** | Protection from accidental deletion of this object [true/false] | [optional] 
 **Description** | Pointer to **string** | Description of the object | [optional] 
 **GenerateExternalId** | Pointer to **bool** | A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional] 
@@ -81,6 +82,31 @@ and a boolean to check if the value has been set.
 
 SetAccessKeyId sets AccessKeyId field to given value.
 
+
+### GetCustomField
+
+`func (o *TargetCreateAws) GetCustomField() map[string]string`
+
+GetCustomField returns the CustomField field if non-nil, zero value otherwise.
+
+### GetCustomFieldOk
+
+`func (o *TargetCreateAws) GetCustomFieldOk() (*map[string]string, bool)`
+
+GetCustomFieldOk returns a tuple with the CustomField field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomField
+
+`func (o *TargetCreateAws) SetCustomField(v map[string]string)`
+
+SetCustomField sets CustomField field to given value.
+
+### HasCustomField
+
+`func (o *TargetCreateAws) HasCustomField() bool`
+
+HasCustomField returns a boolean if a field has been set.
 
 ### GetDeleteProtection
 

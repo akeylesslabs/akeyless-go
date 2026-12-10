@@ -22,13 +22,13 @@ var _ MappedNullable = &GatewayCreateProducerGke{}
 
 // GatewayCreateProducerGke gatewayCreateProducerGke is a command that creates gke producer [Deprecated: Use dynamic-secret-create-gke command]
 type GatewayCreateProducerGke struct {
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	AraEnabled NullableBool `json:"ara-enabled,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	DeleteProtection *string `json:"delete_protection,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	EnableAgenticRuntimeAuthority NullableBool `json:"enable-agentic-runtime-authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	EnableAiQuorum NullableBool `json:"enable-ai-quorum,omitempty"`
 	// GKE Service Account key file path
 	GkeAccountKey *string `json:"gke-account-key,omitempty"`
@@ -40,7 +40,7 @@ type GatewayCreateProducerGke struct {
 	GkeClusterName *string `json:"gke-cluster-name,omitempty"`
 	// GKE service account email
 	GkeServiceAccountEmail *string `json:"gke-service-account-email,omitempty"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	InputRule []string `json:"input-rule,omitempty"`
 	// Additional custom fields to associate with the item
 	ItemCustomFields *map[string]string `json:"item-custom-fields,omitempty"`
@@ -48,14 +48,14 @@ type GatewayCreateProducerGke struct {
 	Json *bool `json:"json,omitempty"`
 	// Dynamic secret name
 	Name string `json:"name"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	OutputRule []string `json:"output-rule,omitempty"`
 	// Dynamic producer encryption key
 	ProducerEncryptionKeyName *string `json:"producer-encryption-key-name,omitempty"`
 	// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
-	SecureAccessAllowPortForwading *bool `json:"secure-access-allow-port-forwading,omitempty"`
+	SecureAccessAllowPortForwading NullableBool `json:"secure-access-allow-port-forwading,omitempty"`
 	// Enable Port forwarding while using CLI access
-	SecureAccessAllowPortForwarding *bool `json:"secure-access-allow-port-forwarding,omitempty"`
+	SecureAccessAllowPortForwarding NullableBool `json:"secure-access-allow-port-forwarding,omitempty"`
 	// Deprecated. use secure-access-certificate-issuer
 	SecureAccessBastionIssuer *string `json:"secure-access-bastion-issuer,omitempty"`
 	// Path to the SSH Certificate Issuer for your Akeyless Secure Access
@@ -616,68 +616,88 @@ func (o *GatewayCreateProducerGke) SetProducerEncryptionKeyName(v string) {
 	o.ProducerEncryptionKeyName = &v
 }
 
-// GetSecureAccessAllowPortForwading returns the SecureAccessAllowPortForwading field value if set, zero value otherwise.
+// GetSecureAccessAllowPortForwading returns the SecureAccessAllowPortForwading field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GatewayCreateProducerGke) GetSecureAccessAllowPortForwading() bool {
-	if o == nil || IsNil(o.SecureAccessAllowPortForwading) {
+	if o == nil || IsNil(o.SecureAccessAllowPortForwading.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.SecureAccessAllowPortForwading
+	return *o.SecureAccessAllowPortForwading.Get()
 }
 
 // GetSecureAccessAllowPortForwadingOk returns a tuple with the SecureAccessAllowPortForwading field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GatewayCreateProducerGke) GetSecureAccessAllowPortForwadingOk() (*bool, bool) {
-	if o == nil || IsNil(o.SecureAccessAllowPortForwading) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SecureAccessAllowPortForwading, true
+	return o.SecureAccessAllowPortForwading.Get(), o.SecureAccessAllowPortForwading.IsSet()
 }
 
 // HasSecureAccessAllowPortForwading returns a boolean if a field has been set.
 func (o *GatewayCreateProducerGke) HasSecureAccessAllowPortForwading() bool {
-	if o != nil && !IsNil(o.SecureAccessAllowPortForwading) {
+	if o != nil && o.SecureAccessAllowPortForwading.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSecureAccessAllowPortForwading gets a reference to the given bool and assigns it to the SecureAccessAllowPortForwading field.
+// SetSecureAccessAllowPortForwading gets a reference to the given NullableBool and assigns it to the SecureAccessAllowPortForwading field.
 func (o *GatewayCreateProducerGke) SetSecureAccessAllowPortForwading(v bool) {
-	o.SecureAccessAllowPortForwading = &v
+	o.SecureAccessAllowPortForwading.Set(&v)
+}
+// SetSecureAccessAllowPortForwadingNil sets the value for SecureAccessAllowPortForwading to be an explicit nil
+func (o *GatewayCreateProducerGke) SetSecureAccessAllowPortForwadingNil() {
+	o.SecureAccessAllowPortForwading.Set(nil)
 }
 
-// GetSecureAccessAllowPortForwarding returns the SecureAccessAllowPortForwarding field value if set, zero value otherwise.
+// UnsetSecureAccessAllowPortForwading ensures that no value is present for SecureAccessAllowPortForwading, not even an explicit nil
+func (o *GatewayCreateProducerGke) UnsetSecureAccessAllowPortForwading() {
+	o.SecureAccessAllowPortForwading.Unset()
+}
+
+// GetSecureAccessAllowPortForwarding returns the SecureAccessAllowPortForwarding field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GatewayCreateProducerGke) GetSecureAccessAllowPortForwarding() bool {
-	if o == nil || IsNil(o.SecureAccessAllowPortForwarding) {
+	if o == nil || IsNil(o.SecureAccessAllowPortForwarding.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.SecureAccessAllowPortForwarding
+	return *o.SecureAccessAllowPortForwarding.Get()
 }
 
 // GetSecureAccessAllowPortForwardingOk returns a tuple with the SecureAccessAllowPortForwarding field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GatewayCreateProducerGke) GetSecureAccessAllowPortForwardingOk() (*bool, bool) {
-	if o == nil || IsNil(o.SecureAccessAllowPortForwarding) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SecureAccessAllowPortForwarding, true
+	return o.SecureAccessAllowPortForwarding.Get(), o.SecureAccessAllowPortForwarding.IsSet()
 }
 
 // HasSecureAccessAllowPortForwarding returns a boolean if a field has been set.
 func (o *GatewayCreateProducerGke) HasSecureAccessAllowPortForwarding() bool {
-	if o != nil && !IsNil(o.SecureAccessAllowPortForwarding) {
+	if o != nil && o.SecureAccessAllowPortForwarding.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSecureAccessAllowPortForwarding gets a reference to the given bool and assigns it to the SecureAccessAllowPortForwarding field.
+// SetSecureAccessAllowPortForwarding gets a reference to the given NullableBool and assigns it to the SecureAccessAllowPortForwarding field.
 func (o *GatewayCreateProducerGke) SetSecureAccessAllowPortForwarding(v bool) {
-	o.SecureAccessAllowPortForwarding = &v
+	o.SecureAccessAllowPortForwarding.Set(&v)
+}
+// SetSecureAccessAllowPortForwardingNil sets the value for SecureAccessAllowPortForwarding to be an explicit nil
+func (o *GatewayCreateProducerGke) SetSecureAccessAllowPortForwardingNil() {
+	o.SecureAccessAllowPortForwarding.Set(nil)
+}
+
+// UnsetSecureAccessAllowPortForwarding ensures that no value is present for SecureAccessAllowPortForwarding, not even an explicit nil
+func (o *GatewayCreateProducerGke) UnsetSecureAccessAllowPortForwarding() {
+	o.SecureAccessAllowPortForwarding.Unset()
 }
 
 // GetSecureAccessBastionIssuer returns the SecureAccessBastionIssuer field value if set, zero value otherwise.
@@ -1127,11 +1147,11 @@ func (o GatewayCreateProducerGke) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProducerEncryptionKeyName) {
 		toSerialize["producer-encryption-key-name"] = o.ProducerEncryptionKeyName
 	}
-	if !IsNil(o.SecureAccessAllowPortForwading) {
-		toSerialize["secure-access-allow-port-forwading"] = o.SecureAccessAllowPortForwading
+	if o.SecureAccessAllowPortForwading.IsSet() {
+		toSerialize["secure-access-allow-port-forwading"] = o.SecureAccessAllowPortForwading.Get()
 	}
-	if !IsNil(o.SecureAccessAllowPortForwarding) {
-		toSerialize["secure-access-allow-port-forwarding"] = o.SecureAccessAllowPortForwarding
+	if o.SecureAccessAllowPortForwarding.IsSet() {
+		toSerialize["secure-access-allow-port-forwarding"] = o.SecureAccessAllowPortForwarding.Get()
 	}
 	if !IsNil(o.SecureAccessBastionIssuer) {
 		toSerialize["secure-access-bastion-issuer"] = o.SecureAccessBastionIssuer

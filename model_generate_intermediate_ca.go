@@ -29,9 +29,9 @@ type GenerateIntermediateCA struct {
 	CommonName *string `json:"common-name,omitempty"`
 	// Protection from accidental deletion of this object [true/false]
 	DeleteProtection *string `json:"delete_protection,omitempty"`
-	// Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
+	// Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.
 	DestinationPath *string `json:"destination-path,omitempty"`
-	// Enable the fixed SCEP Stage 1 profile
+	// Enable SCEP issuance for static or dynamic challenge type
 	EnableScep *bool `json:"enable-scep,omitempty"`
 	// Extended key usage for future leaf issuance (serverauth / clientauth / codesigning)
 	ExtendedKeyUsage *string `json:"extended-key-usage,omitempty"`
@@ -43,7 +43,11 @@ type GenerateIntermediateCA struct {
 	Name string `json:"name"`
 	// Parent PKI certificate issuer name
 	ParentCaName *string `json:"parent-ca-name,omitempty"`
-	// SCEP static challenge password. Request-only; never returned
+	// Existing Azure target to associate for dynamic SCEP mode
+	ScepAzureTarget *string `json:"scep-azure-target,omitempty"`
+	// SCEP challenge type. Supported values: static and dynamic
+	ScepChallengeType *string `json:"scep-challenge-type,omitempty"`
+	// SCEP static challenge password. Request-only; never returned. Not allowed for intune.
 	ScepPassword *string `json:"scep-password,omitempty"`
 	// The number of fragments that the DFC key will be split into
 	SplitLevel *int64 `json:"split-level,omitempty"`
@@ -435,6 +439,70 @@ func (o *GenerateIntermediateCA) SetParentCaName(v string) {
 	o.ParentCaName = &v
 }
 
+// GetScepAzureTarget returns the ScepAzureTarget field value if set, zero value otherwise.
+func (o *GenerateIntermediateCA) GetScepAzureTarget() string {
+	if o == nil || IsNil(o.ScepAzureTarget) {
+		var ret string
+		return ret
+	}
+	return *o.ScepAzureTarget
+}
+
+// GetScepAzureTargetOk returns a tuple with the ScepAzureTarget field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateIntermediateCA) GetScepAzureTargetOk() (*string, bool) {
+	if o == nil || IsNil(o.ScepAzureTarget) {
+		return nil, false
+	}
+	return o.ScepAzureTarget, true
+}
+
+// HasScepAzureTarget returns a boolean if a field has been set.
+func (o *GenerateIntermediateCA) HasScepAzureTarget() bool {
+	if o != nil && !IsNil(o.ScepAzureTarget) {
+		return true
+	}
+
+	return false
+}
+
+// SetScepAzureTarget gets a reference to the given string and assigns it to the ScepAzureTarget field.
+func (o *GenerateIntermediateCA) SetScepAzureTarget(v string) {
+	o.ScepAzureTarget = &v
+}
+
+// GetScepChallengeType returns the ScepChallengeType field value if set, zero value otherwise.
+func (o *GenerateIntermediateCA) GetScepChallengeType() string {
+	if o == nil || IsNil(o.ScepChallengeType) {
+		var ret string
+		return ret
+	}
+	return *o.ScepChallengeType
+}
+
+// GetScepChallengeTypeOk returns a tuple with the ScepChallengeType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateIntermediateCA) GetScepChallengeTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.ScepChallengeType) {
+		return nil, false
+	}
+	return o.ScepChallengeType, true
+}
+
+// HasScepChallengeType returns a boolean if a field has been set.
+func (o *GenerateIntermediateCA) HasScepChallengeType() bool {
+	if o != nil && !IsNil(o.ScepChallengeType) {
+		return true
+	}
+
+	return false
+}
+
+// SetScepChallengeType gets a reference to the given string and assigns it to the ScepChallengeType field.
+func (o *GenerateIntermediateCA) SetScepChallengeType(v string) {
+	o.ScepChallengeType = &v
+}
+
 // GetScepPassword returns the ScepPassword field value if set, zero value otherwise.
 func (o *GenerateIntermediateCA) GetScepPassword() string {
 	if o == nil || IsNil(o.ScepPassword) {
@@ -635,6 +703,12 @@ func (o GenerateIntermediateCA) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if !IsNil(o.ParentCaName) {
 		toSerialize["parent-ca-name"] = o.ParentCaName
+	}
+	if !IsNil(o.ScepAzureTarget) {
+		toSerialize["scep-azure-target"] = o.ScepAzureTarget
+	}
+	if !IsNil(o.ScepChallengeType) {
+		toSerialize["scep-challenge-type"] = o.ScepChallengeType
 	}
 	if !IsNil(o.ScepPassword) {
 		toSerialize["scep-password"] = o.ScepPassword

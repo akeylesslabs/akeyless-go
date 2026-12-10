@@ -24,6 +24,7 @@ type SplunkTargetDetails struct {
 	Audience *string `json:"audience,omitempty"`
 	// Authentication mode: \"username\" or \"token\"
 	AuthMode *string `json:"auth_mode,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	Password *string `json:"password,omitempty"`
 	SplunkPayload *SplunkPayload `json:"splunk_payload,omitempty"`
 	// Splunk server URL
@@ -117,6 +118,38 @@ func (o *SplunkTargetDetails) HasAuthMode() bool {
 // SetAuthMode gets a reference to the given string and assigns it to the AuthMode field.
 func (o *SplunkTargetDetails) SetAuthMode(v string) {
 	o.AuthMode = &v
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *SplunkTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SplunkTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *SplunkTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *SplunkTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise.
@@ -358,6 +391,9 @@ func (o SplunkTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AuthMode) {
 		toSerialize["auth_mode"] = o.AuthMode
+	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
 	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password

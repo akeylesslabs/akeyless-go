@@ -21,6 +21,7 @@ var _ MappedNullable = &ItemGeneralInfo{}
 // ItemGeneralInfo struct for ItemGeneralInfo
 type ItemGeneralInfo struct {
 	AgenticRules *AgenticRules `json:"agentic_rules,omitempty"`
+	AiConnector *bool `json:"ai_connector,omitempty"`
 	CertIssueDetails *CertificateIssueInfo `json:"cert_issue_details,omitempty"`
 	CertificateChainInfo *CertificateChainInfo `json:"certificate_chain_info,omitempty"`
 	CertificateFormat *string `json:"certificate_format,omitempty"`
@@ -92,6 +93,38 @@ func (o *ItemGeneralInfo) HasAgenticRules() bool {
 // SetAgenticRules gets a reference to the given AgenticRules and assigns it to the AgenticRules field.
 func (o *ItemGeneralInfo) SetAgenticRules(v AgenticRules) {
 	o.AgenticRules = &v
+}
+
+// GetAiConnector returns the AiConnector field value if set, zero value otherwise.
+func (o *ItemGeneralInfo) GetAiConnector() bool {
+	if o == nil || IsNil(o.AiConnector) {
+		var ret bool
+		return ret
+	}
+	return *o.AiConnector
+}
+
+// GetAiConnectorOk returns a tuple with the AiConnector field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemGeneralInfo) GetAiConnectorOk() (*bool, bool) {
+	if o == nil || IsNil(o.AiConnector) {
+		return nil, false
+	}
+	return o.AiConnector, true
+}
+
+// HasAiConnector returns a boolean if a field has been set.
+func (o *ItemGeneralInfo) HasAiConnector() bool {
+	if o != nil && !IsNil(o.AiConnector) {
+		return true
+	}
+
+	return false
+}
+
+// SetAiConnector gets a reference to the given bool and assigns it to the AiConnector field.
+func (o *ItemGeneralInfo) SetAiConnector(v bool) {
+	o.AiConnector = &v
 }
 
 // GetCertIssueDetails returns the CertIssueDetails field value if set, zero value otherwise.
@@ -810,6 +843,9 @@ func (o ItemGeneralInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AgenticRules) {
 		toSerialize["agentic_rules"] = o.AgenticRules
+	}
+	if !IsNil(o.AiConnector) {
+		toSerialize["ai_connector"] = o.AiConnector
 	}
 	if !IsNil(o.CertIssueDetails) {
 		toSerialize["cert_issue_details"] = o.CertIssueDetails

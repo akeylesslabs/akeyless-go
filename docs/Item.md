@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **AccessRequestStatus** | Pointer to **string** |  | [optional] 
 **AutoRotate** | Pointer to **bool** |  | [optional] 
 **BastionDetails** | Pointer to [**BastionsList**](BastionsList.md) |  | [optional] 
+**CertIssuerScepRaKeyName** | Pointer to **string** |  | [optional] 
 **CertIssuerSignerKeyName** | Pointer to **string** |  | [optional] 
 **CertificateIssueDetails** | Pointer to [**CertificateIssueInfo**](CertificateIssueInfo.md) |  | [optional] 
 **Certificates** | Pointer to **string** |  | [optional] 
@@ -46,6 +47,7 @@ Name | Type | Description | Notes
 **ProtectionKeyType** | Pointer to **string** |  | [optional] 
 **PublicValue** | Pointer to **string** |  | [optional] 
 **RotationInterval** | Pointer to **int64** |  | [optional] 
+**RotatorTargetWithCustomerFragment** | Pointer to **bool** | For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key | [optional] 
 **SharedBy** | Pointer to [**RuleAssigner**](RuleAssigner.md) |  | [optional] 
 **TargetVersions** | Pointer to [**[]TargetItemVersion**](TargetItemVersion.md) |  | [optional] 
 **UscSyncAssociatedItems** | Pointer to [**[]ItemUSCSyncAssociation**](ItemUSCSyncAssociation.md) | for USC item, hold rotated-secrets that are associated to him for rotated-secret, holds the associated USCs | [optional] 
@@ -194,6 +196,31 @@ SetBastionDetails sets BastionDetails field to given value.
 `func (o *Item) HasBastionDetails() bool`
 
 HasBastionDetails returns a boolean if a field has been set.
+
+### GetCertIssuerScepRaKeyName
+
+`func (o *Item) GetCertIssuerScepRaKeyName() string`
+
+GetCertIssuerScepRaKeyName returns the CertIssuerScepRaKeyName field if non-nil, zero value otherwise.
+
+### GetCertIssuerScepRaKeyNameOk
+
+`func (o *Item) GetCertIssuerScepRaKeyNameOk() (*string, bool)`
+
+GetCertIssuerScepRaKeyNameOk returns a tuple with the CertIssuerScepRaKeyName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCertIssuerScepRaKeyName
+
+`func (o *Item) SetCertIssuerScepRaKeyName(v string)`
+
+SetCertIssuerScepRaKeyName sets CertIssuerScepRaKeyName field to given value.
+
+### HasCertIssuerScepRaKeyName
+
+`func (o *Item) HasCertIssuerScepRaKeyName() bool`
+
+HasCertIssuerScepRaKeyName returns a boolean if a field has been set.
 
 ### GetCertIssuerSignerKeyName
 
@@ -1119,6 +1146,31 @@ SetRotationInterval sets RotationInterval field to given value.
 `func (o *Item) HasRotationInterval() bool`
 
 HasRotationInterval returns a boolean if a field has been set.
+
+### GetRotatorTargetWithCustomerFragment
+
+`func (o *Item) GetRotatorTargetWithCustomerFragment() bool`
+
+GetRotatorTargetWithCustomerFragment returns the RotatorTargetWithCustomerFragment field if non-nil, zero value otherwise.
+
+### GetRotatorTargetWithCustomerFragmentOk
+
+`func (o *Item) GetRotatorTargetWithCustomerFragmentOk() (*bool, bool)`
+
+GetRotatorTargetWithCustomerFragmentOk returns a tuple with the RotatorTargetWithCustomerFragment field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRotatorTargetWithCustomerFragment
+
+`func (o *Item) SetRotatorTargetWithCustomerFragment(v bool)`
+
+SetRotatorTargetWithCustomerFragment sets RotatorTargetWithCustomerFragment field to given value.
+
+### HasRotatorTargetWithCustomerFragment
+
+`func (o *Item) HasRotatorTargetWithCustomerFragment() bool`
+
+HasRotatorTargetWithCustomerFragment returns a boolean if a field has been set.
 
 ### GetSharedBy
 

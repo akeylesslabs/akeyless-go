@@ -22,15 +22,15 @@ var _ MappedNullable = &DynamicSecretTmpCredsUpdate{}
 
 // DynamicSecretTmpCredsUpdate dynamicSecretTmpCredsUpdate is a command that updates dynamic secret temp creds
 type DynamicSecretTmpCredsUpdate struct {
-	// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+	// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
 	AraEnabled *bool `json:"ara-enabled,omitempty"`
-	// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+	// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
 	EnableAgenticRuntimeAuthority *bool `json:"enable-agentic-runtime-authority,omitempty"`
-	// Turns on AI Quorum checks for this item.
+	// Deprecated, use update-item. Turns on AI Quorum checks for this item.
 	EnableAiQuorum *bool `json:"enable-ai-quorum,omitempty"`
 	// Host
 	Host string `json:"host"`
-	// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+	// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
 	InputRule []string `json:"input-rule,omitempty"`
 	// Set output format to JSON
 	Json *bool `json:"json,omitempty"`
@@ -38,7 +38,7 @@ type DynamicSecretTmpCredsUpdate struct {
 	Name string `json:"name"`
 	// New TTL in Minutes
 	NewTtlMin int64 `json:"new-ttl-min"`
-	// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+	// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
 	OutputRule []string `json:"output-rule,omitempty"`
 	// If set, dry-run will be skipped [true/false]
 	SkipDryRun *bool `json:"skip-dry-run,omitempty"`

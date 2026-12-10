@@ -62,14 +62,14 @@ type CreatePKICertIssuer struct {
 	DeleteProtection *string `json:"delete_protection,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
-	// A path in which to save generated certificates
+	// A path in which to save generated certificates. SCEP-issued certificates are never stored.
 	DestinationPath *string `json:"destination-path,omitempty"`
 	// If set, generation of wildcard certificates will be disabled.
 	DisableWildcards *bool `json:"disable-wildcards,omitempty"`
 	// If set, the cert issuer will support the acme protocol
 	EnableAcme *bool `json:"enable-acme,omitempty"`
 	// If set, the cert issuer will support the scep protocol
-	EnableScep *bool `json:"enable-scep,omitempty"`
+	EnableScep NullableBool `json:"enable-scep,omitempty"`
 	// How many days before the expiration of the certificate would you like to be notified.
 	ExpirationEventIn []string `json:"expiration-event-in,omitempty"`
 	// The GW cluster URL to issue the certificate from. Required in Public CA mode, to allow CRLs on private CA, or to enable ACME
@@ -106,10 +106,14 @@ type CreatePKICertIssuer struct {
 	ProtectCertificates *bool `json:"protect-certificates,omitempty"`
 	// A comma-separated list of provinces that will be set in the issued certificate
 	Province *string `json:"province,omitempty"`
-	// SCEP challenge type. Only static is supported in this stage
+	// Existing Azure target to associate in dynamic mode
+	ScepAzureTarget *string `json:"scep-azure-target,omitempty"`
+	// SCEP challenge type. Supported values: static and dynamic
 	ScepChallengeType *string `json:"scep-challenge-type,omitempty"`
 	// SCEP static challenge password. Request-only; never returned by Describe
 	ScepPassword *string `json:"scep-password,omitempty"`
+	// SCEP RA key name (intune mode only)
+	ScepRaKeyName *string `json:"scep-ra-key-name,omitempty"`
 	// Number of days before expiration to renew certificates
 	ScheduledRenew *int64 `json:"scheduled-renew,omitempty"`
 	// If set, certificates will be flagged for server auth use
@@ -903,36 +907,46 @@ func (o *CreatePKICertIssuer) SetEnableAcme(v bool) {
 	o.EnableAcme = &v
 }
 
-// GetEnableScep returns the EnableScep field value if set, zero value otherwise.
+// GetEnableScep returns the EnableScep field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreatePKICertIssuer) GetEnableScep() bool {
-	if o == nil || IsNil(o.EnableScep) {
+	if o == nil || IsNil(o.EnableScep.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.EnableScep
+	return *o.EnableScep.Get()
 }
 
 // GetEnableScepOk returns a tuple with the EnableScep field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreatePKICertIssuer) GetEnableScepOk() (*bool, bool) {
-	if o == nil || IsNil(o.EnableScep) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EnableScep, true
+	return o.EnableScep.Get(), o.EnableScep.IsSet()
 }
 
 // HasEnableScep returns a boolean if a field has been set.
 func (o *CreatePKICertIssuer) HasEnableScep() bool {
-	if o != nil && !IsNil(o.EnableScep) {
+	if o != nil && o.EnableScep.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEnableScep gets a reference to the given bool and assigns it to the EnableScep field.
+// SetEnableScep gets a reference to the given NullableBool and assigns it to the EnableScep field.
 func (o *CreatePKICertIssuer) SetEnableScep(v bool) {
-	o.EnableScep = &v
+	o.EnableScep.Set(&v)
+}
+// SetEnableScepNil sets the value for EnableScep to be an explicit nil
+func (o *CreatePKICertIssuer) SetEnableScepNil() {
+	o.EnableScep.Set(nil)
+}
+
+// UnsetEnableScep ensures that no value is present for EnableScep, not even an explicit nil
+func (o *CreatePKICertIssuer) UnsetEnableScep() {
+	o.EnableScep.Unset()
 }
 
 // GetExpirationEventIn returns the ExpirationEventIn field value if set, zero value otherwise.
@@ -1503,6 +1517,38 @@ func (o *CreatePKICertIssuer) SetProvince(v string) {
 	o.Province = &v
 }
 
+// GetScepAzureTarget returns the ScepAzureTarget field value if set, zero value otherwise.
+func (o *CreatePKICertIssuer) GetScepAzureTarget() string {
+	if o == nil || IsNil(o.ScepAzureTarget) {
+		var ret string
+		return ret
+	}
+	return *o.ScepAzureTarget
+}
+
+// GetScepAzureTargetOk returns a tuple with the ScepAzureTarget field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePKICertIssuer) GetScepAzureTargetOk() (*string, bool) {
+	if o == nil || IsNil(o.ScepAzureTarget) {
+		return nil, false
+	}
+	return o.ScepAzureTarget, true
+}
+
+// HasScepAzureTarget returns a boolean if a field has been set.
+func (o *CreatePKICertIssuer) HasScepAzureTarget() bool {
+	if o != nil && !IsNil(o.ScepAzureTarget) {
+		return true
+	}
+
+	return false
+}
+
+// SetScepAzureTarget gets a reference to the given string and assigns it to the ScepAzureTarget field.
+func (o *CreatePKICertIssuer) SetScepAzureTarget(v string) {
+	o.ScepAzureTarget = &v
+}
+
 // GetScepChallengeType returns the ScepChallengeType field value if set, zero value otherwise.
 func (o *CreatePKICertIssuer) GetScepChallengeType() string {
 	if o == nil || IsNil(o.ScepChallengeType) {
@@ -1565,6 +1611,38 @@ func (o *CreatePKICertIssuer) HasScepPassword() bool {
 // SetScepPassword gets a reference to the given string and assigns it to the ScepPassword field.
 func (o *CreatePKICertIssuer) SetScepPassword(v string) {
 	o.ScepPassword = &v
+}
+
+// GetScepRaKeyName returns the ScepRaKeyName field value if set, zero value otherwise.
+func (o *CreatePKICertIssuer) GetScepRaKeyName() string {
+	if o == nil || IsNil(o.ScepRaKeyName) {
+		var ret string
+		return ret
+	}
+	return *o.ScepRaKeyName
+}
+
+// GetScepRaKeyNameOk returns a tuple with the ScepRaKeyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePKICertIssuer) GetScepRaKeyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ScepRaKeyName) {
+		return nil, false
+	}
+	return o.ScepRaKeyName, true
+}
+
+// HasScepRaKeyName returns a boolean if a field has been set.
+func (o *CreatePKICertIssuer) HasScepRaKeyName() bool {
+	if o != nil && !IsNil(o.ScepRaKeyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetScepRaKeyName gets a reference to the given string and assigns it to the ScepRaKeyName field.
+func (o *CreatePKICertIssuer) SetScepRaKeyName(v string) {
+	o.ScepRaKeyName = &v
 }
 
 // GetScheduledRenew returns the ScheduledRenew field value if set, zero value otherwise.
@@ -1926,8 +2004,8 @@ func (o CreatePKICertIssuer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EnableAcme) {
 		toSerialize["enable-acme"] = o.EnableAcme
 	}
-	if !IsNil(o.EnableScep) {
-		toSerialize["enable-scep"] = o.EnableScep
+	if o.EnableScep.IsSet() {
+		toSerialize["enable-scep"] = o.EnableScep.Get()
 	}
 	if !IsNil(o.ExpirationEventIn) {
 		toSerialize["expiration-event-in"] = o.ExpirationEventIn
@@ -1981,11 +2059,17 @@ func (o CreatePKICertIssuer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Province) {
 		toSerialize["province"] = o.Province
 	}
+	if !IsNil(o.ScepAzureTarget) {
+		toSerialize["scep-azure-target"] = o.ScepAzureTarget
+	}
 	if !IsNil(o.ScepChallengeType) {
 		toSerialize["scep-challenge-type"] = o.ScepChallengeType
 	}
 	if !IsNil(o.ScepPassword) {
 		toSerialize["scep-password"] = o.ScepPassword
+	}
+	if !IsNil(o.ScepRaKeyName) {
+		toSerialize["scep-ra-key-name"] = o.ScepRaKeyName
 	}
 	if !IsNil(o.ScheduledRenew) {
 		toSerialize["scheduled-renew"] = o.ScheduledRenew

@@ -6,7 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Accessibility** | Pointer to **string** | for personal password manager | [optional] [default to "regular"]
 **AdvancedFilter** | Pointer to **string** | Filter by item name/username/website or part of it | [optional] 
-**AraOnly** | Pointer to **bool** | Filter by items with ARA functionality enabled | [optional] [default to false]
+**AiConnectorOnly** | Pointer to **bool** | Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker. | [optional] [default to false]
+**AraOnly** | Pointer to **bool** | Filter by AI connectors that an ARA rule lets the caller use | [optional] [default to false]
 **AutoPagination** | Pointer to **string** | Retrieve all items using pagination, when disabled retrieving only first 1000 items | [optional] [default to "enabled"]
 **CurrentFolder** | Pointer to **bool** | List only items in the current folder (excludes subfolders) | [optional] [default to false]
 **Filter** | Pointer to **string** | Filter by item name or part of it | [optional] 
@@ -16,7 +17,7 @@ Name | Type | Description | Notes
 **PaginationToken** | Pointer to **string** | Next page reference | [optional] 
 **Path** | Pointer to **string** | Path to folder | [optional] 
 **SraOnly** | Pointer to **bool** | Filter by items with SRA functionality enabled | [optional] [default to false]
-**SubTypes** | Pointer to **[]string** |  | [optional] 
+**SubTypes** | Pointer to **[]string** | The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type. | [optional] 
 **Tag** | Pointer to **string** | Filter by item tag | [optional] 
 **Token** | Pointer to **string** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) | [optional] 
 **Type** | Pointer to **[]string** | The item types list of the requested items. In case it is empty, all types of items will be returned. options: [key, static-secret, dynamic-secret, classic-key] | [optional] 
@@ -90,6 +91,31 @@ SetAdvancedFilter sets AdvancedFilter field to given value.
 `func (o *ListItems) HasAdvancedFilter() bool`
 
 HasAdvancedFilter returns a boolean if a field has been set.
+
+### GetAiConnectorOnly
+
+`func (o *ListItems) GetAiConnectorOnly() bool`
+
+GetAiConnectorOnly returns the AiConnectorOnly field if non-nil, zero value otherwise.
+
+### GetAiConnectorOnlyOk
+
+`func (o *ListItems) GetAiConnectorOnlyOk() (*bool, bool)`
+
+GetAiConnectorOnlyOk returns a tuple with the AiConnectorOnly field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAiConnectorOnly
+
+`func (o *ListItems) SetAiConnectorOnly(v bool)`
+
+SetAiConnectorOnly sets AiConnectorOnly field to given value.
+
+### HasAiConnectorOnly
+
+`func (o *ListItems) HasAiConnectorOnly() bool`
+
+HasAiConnectorOnly returns a boolean if a field has been set.
 
 ### GetAraOnly
 

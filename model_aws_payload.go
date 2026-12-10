@@ -20,9 +20,12 @@ var _ MappedNullable = &AWSPayload{}
 
 // AWSPayload struct for AWSPayload
 type AWSPayload struct {
+	AwsTargetId *int64 `json:"aws_target_id,omitempty"`
 	Key *string `json:"key,omitempty"`
 	Region *string `json:"region,omitempty"`
 	Secret *string `json:"secret,omitempty"`
+	// SessionToken is filled only at run time, from the target; a request that sets it is refused
+	SessionToken *string `json:"session_token,omitempty"`
 }
 
 // NewAWSPayload instantiates a new AWSPayload object
@@ -40,6 +43,38 @@ func NewAWSPayload() *AWSPayload {
 func NewAWSPayloadWithDefaults() *AWSPayload {
 	this := AWSPayload{}
 	return &this
+}
+
+// GetAwsTargetId returns the AwsTargetId field value if set, zero value otherwise.
+func (o *AWSPayload) GetAwsTargetId() int64 {
+	if o == nil || IsNil(o.AwsTargetId) {
+		var ret int64
+		return ret
+	}
+	return *o.AwsTargetId
+}
+
+// GetAwsTargetIdOk returns a tuple with the AwsTargetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AWSPayload) GetAwsTargetIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.AwsTargetId) {
+		return nil, false
+	}
+	return o.AwsTargetId, true
+}
+
+// HasAwsTargetId returns a boolean if a field has been set.
+func (o *AWSPayload) HasAwsTargetId() bool {
+	if o != nil && !IsNil(o.AwsTargetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsTargetId gets a reference to the given int64 and assigns it to the AwsTargetId field.
+func (o *AWSPayload) SetAwsTargetId(v int64) {
+	o.AwsTargetId = &v
 }
 
 // GetKey returns the Key field value if set, zero value otherwise.
@@ -138,6 +173,38 @@ func (o *AWSPayload) SetSecret(v string) {
 	o.Secret = &v
 }
 
+// GetSessionToken returns the SessionToken field value if set, zero value otherwise.
+func (o *AWSPayload) GetSessionToken() string {
+	if o == nil || IsNil(o.SessionToken) {
+		var ret string
+		return ret
+	}
+	return *o.SessionToken
+}
+
+// GetSessionTokenOk returns a tuple with the SessionToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AWSPayload) GetSessionTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.SessionToken) {
+		return nil, false
+	}
+	return o.SessionToken, true
+}
+
+// HasSessionToken returns a boolean if a field has been set.
+func (o *AWSPayload) HasSessionToken() bool {
+	if o != nil && !IsNil(o.SessionToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetSessionToken gets a reference to the given string and assigns it to the SessionToken field.
+func (o *AWSPayload) SetSessionToken(v string) {
+	o.SessionToken = &v
+}
+
 func (o AWSPayload) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -148,6 +215,9 @@ func (o AWSPayload) MarshalJSON() ([]byte, error) {
 
 func (o AWSPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AwsTargetId) {
+		toSerialize["aws_target_id"] = o.AwsTargetId
+	}
 	if !IsNil(o.Key) {
 		toSerialize["key"] = o.Key
 	}
@@ -156,6 +226,9 @@ func (o AWSPayload) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret
+	}
+	if !IsNil(o.SessionToken) {
+		toSerialize["session_token"] = o.SessionToken
 	}
 	return toSerialize, nil
 }

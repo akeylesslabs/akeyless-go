@@ -20,6 +20,7 @@ var _ MappedNullable = &LdapTargetDetails{}
 
 // LdapTargetDetails LdapTargetDetails
 type LdapTargetDetails struct {
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	ImplementationType *string `json:"implementation_type,omitempty"`
 	LdapAudience *string `json:"ldap_audience,omitempty"`
 	LdapBindDn *string `json:"ldap_bind_dn,omitempty"`
@@ -45,6 +46,38 @@ func NewLdapTargetDetails() *LdapTargetDetails {
 func NewLdapTargetDetailsWithDefaults() *LdapTargetDetails {
 	this := LdapTargetDetails{}
 	return &this
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *LdapTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LdapTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *LdapTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *LdapTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetImplementationType returns the ImplementationType field value if set, zero value otherwise.
@@ -313,6 +346,9 @@ func (o LdapTargetDetails) MarshalJSON() ([]byte, error) {
 
 func (o LdapTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.ImplementationType) {
 		toSerialize["implementation_type"] = o.ImplementationType
 	}

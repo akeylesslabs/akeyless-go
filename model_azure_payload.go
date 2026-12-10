@@ -20,6 +20,7 @@ var _ MappedNullable = &AzurePayload{}
 
 // AzurePayload struct for AzurePayload
 type AzurePayload struct {
+	AzureTargetId *int64 `json:"azure_target_id,omitempty"`
 	Client *string `json:"client,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Secret *string `json:"secret,omitempty"`
@@ -41,6 +42,38 @@ func NewAzurePayload() *AzurePayload {
 func NewAzurePayloadWithDefaults() *AzurePayload {
 	this := AzurePayload{}
 	return &this
+}
+
+// GetAzureTargetId returns the AzureTargetId field value if set, zero value otherwise.
+func (o *AzurePayload) GetAzureTargetId() int64 {
+	if o == nil || IsNil(o.AzureTargetId) {
+		var ret int64
+		return ret
+	}
+	return *o.AzureTargetId
+}
+
+// GetAzureTargetIdOk returns a tuple with the AzureTargetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzurePayload) GetAzureTargetIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.AzureTargetId) {
+		return nil, false
+	}
+	return o.AzureTargetId, true
+}
+
+// HasAzureTargetId returns a boolean if a field has been set.
+func (o *AzurePayload) HasAzureTargetId() bool {
+	if o != nil && !IsNil(o.AzureTargetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureTargetId gets a reference to the given int64 and assigns it to the AzureTargetId field.
+func (o *AzurePayload) SetAzureTargetId(v int64) {
+	o.AzureTargetId = &v
 }
 
 // GetClient returns the Client field value if set, zero value otherwise.
@@ -181,6 +214,9 @@ func (o AzurePayload) MarshalJSON() ([]byte, error) {
 
 func (o AzurePayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AzureTargetId) {
+		toSerialize["azure_target_id"] = o.AzureTargetId
+	}
 	if !IsNil(o.Client) {
 		toSerialize["client"] = o.Client
 	}

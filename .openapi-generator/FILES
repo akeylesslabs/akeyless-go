@@ -5,7 +5,9 @@ api/openapi.yaml
 api_v2.go
 client.go
 configuration.go
+docs/AIConnectorOutput.md
 docs/APIKeyAccessRules.md
+docs/ARAAllowedHosts.md
 docs/AWSGatewayCloudIdentityExternalIdOpt.md
 docs/AWSIAMAccessRules.md
 docs/AWSPayload.md
@@ -31,6 +33,9 @@ docs/AdminsConfigPart.md
 docs/AerospikeTargetDetails.md
 docs/AgenticRule.md
 docs/AgenticRules.md
+docs/AiConnectorAdd.md
+docs/AiConnectorList.md
+docs/AiConnectorRemove.md
 docs/AiInsightsConfigPart.md
 docs/AiInsightsSetting.md
 docs/AiModelEntry.md
@@ -664,6 +669,7 @@ docs/GenerateCsr.md
 docs/GenerateCsrOutput.md
 docs/GenerateIntermediateCA.md
 docs/GenerateIntermediateCAOutput.md
+docs/GenericACMETargetDetails.md
 docs/GetAccountSettings.md
 docs/GetAccountSettingsCommandOutput.md
 docs/GetAnalyticsData.md
@@ -865,6 +871,7 @@ docs/OktaTargetDetails.md
 docs/OnePasswordMigration.md
 docs/OnePasswordPayload.md
 docs/OpenAITargetDetails.md
+docs/OracleStandbyDetails.md
 docs/PKICertificateIssueDetails.md
 docs/PasswordBreachInfo.md
 docs/PasswordExpirationInfo.md
@@ -1064,6 +1071,7 @@ docs/TargetCreateEks.md
 docs/TargetCreateF5BigIp.md
 docs/TargetCreateGcp.md
 docs/TargetCreateGemini.md
+docs/TargetCreateGenericACME.md
 docs/TargetCreateGithub.md
 docs/TargetCreateGitlab.md
 docs/TargetCreateGke.md
@@ -1117,6 +1125,7 @@ docs/TargetUpdateEks.md
 docs/TargetUpdateF5BigIp.md
 docs/TargetUpdateGcp.md
 docs/TargetUpdateGemini.md
+docs/TargetUpdateGenericACME.md
 docs/TargetUpdateGithub.md
 docs/TargetUpdateGitlab.md
 docs/TargetUpdateGke.md
@@ -1333,6 +1342,10 @@ model_admins_config_part.go
 model_aerospike_target_details.go
 model_agentic_rule.go
 model_agentic_rules.go
+model_ai_connector_add.go
+model_ai_connector_list.go
+model_ai_connector_output.go
+model_ai_connector_remove.go
 model_ai_insights_config_part.go
 model_ai_insights_setting.go
 model_ai_model_entry.go
@@ -1349,6 +1362,7 @@ model_allowed_client_type.go
 model_allowed_ip_settings.go
 model_anthropic_target_details.go
 model_api_key_access_rules.go
+model_ara_allowed_hosts.go
 model_artifactory_target_details.go
 model_assoc_role_auth_method.go
 model_assoc_target_item.go
@@ -1971,6 +1985,7 @@ model_generate_csr.go
 model_generate_csr_output.go
 model_generate_intermediate_ca.go
 model_generate_intermediate_ca_output.go
+model_generic_acme_target_details.go
 model_get_account_settings.go
 model_get_account_settings_command_output.go
 model_get_analytics_data.go
@@ -2173,6 +2188,7 @@ model_okta_target_details.go
 model_one_password_migration.go
 model_one_password_payload.go
 model_open_ai_target_details.go
+model_oracle_standby_details.go
 model_password_breach_info.go
 model_password_expiration_info.go
 model_password_policy_info.go
@@ -2372,6 +2388,7 @@ model_target_create_eks.go
 model_target_create_f5_big_ip.go
 model_target_create_gcp.go
 model_target_create_gemini.go
+model_target_create_generic_acme.go
 model_target_create_github.go
 model_target_create_gitlab.go
 model_target_create_gke.go
@@ -2425,6 +2442,7 @@ model_target_update_eks.go
 model_target_update_f5_big_ip.go
 model_target_update_gcp.go
 model_target_update_gemini.go
+model_target_update_generic_acme.go
 model_target_update_github.go
 model_target_update_gitlab.go
 model_target_update_gke.go

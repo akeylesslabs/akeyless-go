@@ -22,6 +22,8 @@ var _ MappedNullable = &CreateHashiVaultTarget{}
 
 // CreateHashiVaultTarget createHashiVaultTarget is a command that creates a new hashi-vault target. [Deprecated: Use target-create-hashi-vault command]
 type CreateHashiVaultTarget struct {
+	// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Description of the object
 	Description *string `json:"description,omitempty"`
 	// HashiCorp Vault API URL, e.g. https://vault-mgr01:8200
@@ -72,6 +74,38 @@ func NewCreateHashiVaultTargetWithDefaults() *CreateHashiVaultTarget {
 	var json bool = false
 	this.Json = &json
 	return &this
+}
+
+// GetCustomField returns the CustomField field value if set, zero value otherwise.
+func (o *CreateHashiVaultTarget) GetCustomField() map[string]string {
+	if o == nil || IsNil(o.CustomField) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomField
+}
+
+// GetCustomFieldOk returns a tuple with the CustomField field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateHashiVaultTarget) GetCustomFieldOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomField) {
+		return nil, false
+	}
+	return o.CustomField, true
+}
+
+// HasCustomField returns a boolean if a field has been set.
+func (o *CreateHashiVaultTarget) HasCustomField() bool {
+	if o != nil && !IsNil(o.CustomField) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomField gets a reference to the given map[string]string and assigns it to the CustomField field.
+func (o *CreateHashiVaultTarget) SetCustomField(v map[string]string) {
+	o.CustomField = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -492,6 +526,9 @@ func (o CreateHashiVaultTarget) MarshalJSON() ([]byte, error) {
 
 func (o CreateHashiVaultTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomField) {
+		toSerialize["custom-field"] = o.CustomField
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}

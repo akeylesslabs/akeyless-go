@@ -30,6 +30,7 @@ type AzureTargetDetails struct {
 	AzureTenantId *string `json:"azure_tenant_id,omitempty"`
 	AzureUsername *string `json:"azure_username,omitempty"`
 	ConnectionType *string `json:"connection_type,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	ExpirationDate *time.Time `json:"expiration_date,omitempty"`
 	GraceRotatedSecretKey *string `json:"grace_rotated_secret_key,omitempty"`
 	UseGwCloudIdentity *bool `json:"use_gw_cloud_identity,omitempty"`
@@ -340,6 +341,38 @@ func (o *AzureTargetDetails) SetConnectionType(v string) {
 	o.ConnectionType = &v
 }
 
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *AzureTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *AzureTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *AzureTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
+}
+
 // GetExpirationDate returns the ExpirationDate field value if set, zero value otherwise.
 func (o *AzureTargetDetails) GetExpirationDate() time.Time {
 	if o == nil || IsNil(o.ExpirationDate) {
@@ -472,6 +505,9 @@ func (o AzureTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ConnectionType) {
 		toSerialize["connection_type"] = o.ConnectionType
+	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
 	}
 	if !IsNil(o.ExpirationDate) {
 		toSerialize["expiration_date"] = o.ExpirationDate

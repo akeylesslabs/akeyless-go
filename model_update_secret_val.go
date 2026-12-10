@@ -24,7 +24,7 @@ var _ MappedNullable = &UpdateSecretVal{}
 type UpdateSecretVal struct {
 	// for personal password manager
 	Accessibility *string `json:"accessibility,omitempty"`
-	// For Password Management use, additional fields
+	// Additional fields, for type 'password' or for a json/key-value format secret
 	CustomField *map[string]string `json:"custom-field,omitempty"`
 	// Secret format [text/json/key-value] (relevant only for type 'generic')
 	Format *string `json:"format,omitempty"`

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Ca** | Pointer to **[]int32** |  | [optional] 
 **ClientCert** | Pointer to **[]int32** |  | [optional] 
 **ClientKey** | Pointer to **[]int32** |  | [optional] 
+**K8sTargetId** | Pointer to **int64** |  | [optional] 
 **Namespace** | Pointer to **string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
 **Server** | Pointer to **string** |  | [optional] 
@@ -107,6 +108,31 @@ SetClientKey sets ClientKey field to given value.
 `func (o *K8SPayload) HasClientKey() bool`
 
 HasClientKey returns a boolean if a field has been set.
+
+### GetK8sTargetId
+
+`func (o *K8SPayload) GetK8sTargetId() int64`
+
+GetK8sTargetId returns the K8sTargetId field if non-nil, zero value otherwise.
+
+### GetK8sTargetIdOk
+
+`func (o *K8SPayload) GetK8sTargetIdOk() (*int64, bool)`
+
+GetK8sTargetIdOk returns a tuple with the K8sTargetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetK8sTargetId
+
+`func (o *K8SPayload) SetK8sTargetId(v int64)`
+
+SetK8sTargetId sets K8sTargetId field to given value.
+
+### HasK8sTargetId
+
+`func (o *K8SPayload) HasK8sTargetId() bool`
+
+HasK8sTargetId returns a boolean if a field has been set.
 
 ### GetNamespace
 

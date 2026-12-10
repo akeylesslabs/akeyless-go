@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GcpCredentialsJson** | Pointer to **string** |  | [optional] 
+**GcpTargetId** | Pointer to **int64** |  | [optional] 
 **ProjectId** | Pointer to **string** |  | [optional] 
 **UseGwCloudIdentity** | Pointer to **bool** |  | [optional] 
 
@@ -51,6 +52,31 @@ SetGcpCredentialsJson sets GcpCredentialsJson field to given value.
 `func (o *GCPPayload) HasGcpCredentialsJson() bool`
 
 HasGcpCredentialsJson returns a boolean if a field has been set.
+
+### GetGcpTargetId
+
+`func (o *GCPPayload) GetGcpTargetId() int64`
+
+GetGcpTargetId returns the GcpTargetId field if non-nil, zero value otherwise.
+
+### GetGcpTargetIdOk
+
+`func (o *GCPPayload) GetGcpTargetIdOk() (*int64, bool)`
+
+GetGcpTargetIdOk returns a tuple with the GcpTargetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGcpTargetId
+
+`func (o *GCPPayload) SetGcpTargetId(v int64)`
+
+SetGcpTargetId sets GcpTargetId field to given value.
+
+### HasGcpTargetId
+
+`func (o *GCPPayload) HasGcpTargetId() bool`
+
+HasGcpTargetId returns a boolean if a field has been set.
 
 ### GetProjectId
 

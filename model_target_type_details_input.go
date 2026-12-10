@@ -40,6 +40,7 @@ type TargetTypeDetailsInput struct {
 	F5BigIpTargetDetails *F5BigIpTargetDetails `json:"f5_big_ip_target_details,omitempty"`
 	GcpTargetDetails *GcpTargetDetails `json:"gcp_target_details,omitempty"`
 	GeminiTargetDetails *GeminiTargetDetails `json:"gemini_target_details,omitempty"`
+	GenericAcmeTargetDetails *GenericACMETargetDetails `json:"generic_acme_target_details,omitempty"`
 	GithubTargetDetails *GithubTargetDetails `json:"github_target_details,omitempty"`
 	GitlabTargetDetails *GitlabTargetDetails `json:"gitlab_target_details,omitempty"`
 	GkeTargetDetails *GKETargetDetails `json:"gke_target_details,omitempty"`
@@ -724,6 +725,38 @@ func (o *TargetTypeDetailsInput) HasGeminiTargetDetails() bool {
 // SetGeminiTargetDetails gets a reference to the given GeminiTargetDetails and assigns it to the GeminiTargetDetails field.
 func (o *TargetTypeDetailsInput) SetGeminiTargetDetails(v GeminiTargetDetails) {
 	o.GeminiTargetDetails = &v
+}
+
+// GetGenericAcmeTargetDetails returns the GenericAcmeTargetDetails field value if set, zero value otherwise.
+func (o *TargetTypeDetailsInput) GetGenericAcmeTargetDetails() GenericACMETargetDetails {
+	if o == nil || IsNil(o.GenericAcmeTargetDetails) {
+		var ret GenericACMETargetDetails
+		return ret
+	}
+	return *o.GenericAcmeTargetDetails
+}
+
+// GetGenericAcmeTargetDetailsOk returns a tuple with the GenericAcmeTargetDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TargetTypeDetailsInput) GetGenericAcmeTargetDetailsOk() (*GenericACMETargetDetails, bool) {
+	if o == nil || IsNil(o.GenericAcmeTargetDetails) {
+		return nil, false
+	}
+	return o.GenericAcmeTargetDetails, true
+}
+
+// HasGenericAcmeTargetDetails returns a boolean if a field has been set.
+func (o *TargetTypeDetailsInput) HasGenericAcmeTargetDetails() bool {
+	if o != nil && !IsNil(o.GenericAcmeTargetDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetGenericAcmeTargetDetails gets a reference to the given GenericACMETargetDetails and assigns it to the GenericAcmeTargetDetails field.
+func (o *TargetTypeDetailsInput) SetGenericAcmeTargetDetails(v GenericACMETargetDetails) {
+	o.GenericAcmeTargetDetails = &v
 }
 
 // GetGithubTargetDetails returns the GithubTargetDetails field value if set, zero value otherwise.
@@ -1659,6 +1692,9 @@ func (o TargetTypeDetailsInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.GeminiTargetDetails) {
 		toSerialize["gemini_target_details"] = o.GeminiTargetDetails
+	}
+	if !IsNil(o.GenericAcmeTargetDetails) {
+		toSerialize["generic_acme_target_details"] = o.GenericAcmeTargetDetails
 	}
 	if !IsNil(o.GithubTargetDetails) {
 		toSerialize["github_target_details"] = o.GithubTargetDetails

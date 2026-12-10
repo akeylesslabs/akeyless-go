@@ -22,6 +22,7 @@ var _ MappedNullable = &WindowsTargetDetails{}
 type WindowsTargetDetails struct {
 	Certificate *string `json:"certificate,omitempty"`
 	ConnectionType *string `json:"connection_type,omitempty"`
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	DomainName *string `json:"domain_name,omitempty"`
 	Hostname *string `json:"hostname,omitempty"`
 	Password *string `json:"password,omitempty"`
@@ -109,6 +110,38 @@ func (o *WindowsTargetDetails) HasConnectionType() bool {
 // SetConnectionType gets a reference to the given string and assigns it to the ConnectionType field.
 func (o *WindowsTargetDetails) SetConnectionType(v string) {
 	o.ConnectionType = &v
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *WindowsTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WindowsTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *WindowsTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *WindowsTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetDomainName returns the DomainName field value if set, zero value otherwise.
@@ -318,6 +351,9 @@ func (o WindowsTargetDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ConnectionType) {
 		toSerialize["connection_type"] = o.ConnectionType
+	}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
 	}
 	if !IsNil(o.DomainName) {
 		toSerialize["domain_name"] = o.DomainName

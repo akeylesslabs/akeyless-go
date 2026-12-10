@@ -18,13 +18,12 @@ import (
 // checks if the GenerateIntermediateCAOutput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GenerateIntermediateCAOutput{}
 
-// GenerateIntermediateCAOutput struct for GenerateIntermediateCAOutput
+// GenerateIntermediateCAOutput The SCEP URL is not returned: build it as <device-reachable Gateway URL>/scep/<issuer_display_id>.
 type GenerateIntermediateCAOutput struct {
-	CertificateName *string `json:"certificate_name,omitempty"`
 	IssuerDisplayId *string `json:"issuer_display_id,omitempty"`
 	IssuerName *string `json:"issuer_name,omitempty"`
 	KeyName *string `json:"key_name,omitempty"`
-	ScepUrl *string `json:"scep_url,omitempty"`
+	RaKeyName *string `json:"ra_key_name,omitempty"`
 }
 
 // NewGenerateIntermediateCAOutput instantiates a new GenerateIntermediateCAOutput object
@@ -42,38 +41,6 @@ func NewGenerateIntermediateCAOutput() *GenerateIntermediateCAOutput {
 func NewGenerateIntermediateCAOutputWithDefaults() *GenerateIntermediateCAOutput {
 	this := GenerateIntermediateCAOutput{}
 	return &this
-}
-
-// GetCertificateName returns the CertificateName field value if set, zero value otherwise.
-func (o *GenerateIntermediateCAOutput) GetCertificateName() string {
-	if o == nil || IsNil(o.CertificateName) {
-		var ret string
-		return ret
-	}
-	return *o.CertificateName
-}
-
-// GetCertificateNameOk returns a tuple with the CertificateName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GenerateIntermediateCAOutput) GetCertificateNameOk() (*string, bool) {
-	if o == nil || IsNil(o.CertificateName) {
-		return nil, false
-	}
-	return o.CertificateName, true
-}
-
-// HasCertificateName returns a boolean if a field has been set.
-func (o *GenerateIntermediateCAOutput) HasCertificateName() bool {
-	if o != nil && !IsNil(o.CertificateName) {
-		return true
-	}
-
-	return false
-}
-
-// SetCertificateName gets a reference to the given string and assigns it to the CertificateName field.
-func (o *GenerateIntermediateCAOutput) SetCertificateName(v string) {
-	o.CertificateName = &v
 }
 
 // GetIssuerDisplayId returns the IssuerDisplayId field value if set, zero value otherwise.
@@ -172,36 +139,36 @@ func (o *GenerateIntermediateCAOutput) SetKeyName(v string) {
 	o.KeyName = &v
 }
 
-// GetScepUrl returns the ScepUrl field value if set, zero value otherwise.
-func (o *GenerateIntermediateCAOutput) GetScepUrl() string {
-	if o == nil || IsNil(o.ScepUrl) {
+// GetRaKeyName returns the RaKeyName field value if set, zero value otherwise.
+func (o *GenerateIntermediateCAOutput) GetRaKeyName() string {
+	if o == nil || IsNil(o.RaKeyName) {
 		var ret string
 		return ret
 	}
-	return *o.ScepUrl
+	return *o.RaKeyName
 }
 
-// GetScepUrlOk returns a tuple with the ScepUrl field value if set, nil otherwise
+// GetRaKeyNameOk returns a tuple with the RaKeyName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GenerateIntermediateCAOutput) GetScepUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.ScepUrl) {
+func (o *GenerateIntermediateCAOutput) GetRaKeyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.RaKeyName) {
 		return nil, false
 	}
-	return o.ScepUrl, true
+	return o.RaKeyName, true
 }
 
-// HasScepUrl returns a boolean if a field has been set.
-func (o *GenerateIntermediateCAOutput) HasScepUrl() bool {
-	if o != nil && !IsNil(o.ScepUrl) {
+// HasRaKeyName returns a boolean if a field has been set.
+func (o *GenerateIntermediateCAOutput) HasRaKeyName() bool {
+	if o != nil && !IsNil(o.RaKeyName) {
 		return true
 	}
 
 	return false
 }
 
-// SetScepUrl gets a reference to the given string and assigns it to the ScepUrl field.
-func (o *GenerateIntermediateCAOutput) SetScepUrl(v string) {
-	o.ScepUrl = &v
+// SetRaKeyName gets a reference to the given string and assigns it to the RaKeyName field.
+func (o *GenerateIntermediateCAOutput) SetRaKeyName(v string) {
+	o.RaKeyName = &v
 }
 
 func (o GenerateIntermediateCAOutput) MarshalJSON() ([]byte, error) {
@@ -214,9 +181,6 @@ func (o GenerateIntermediateCAOutput) MarshalJSON() ([]byte, error) {
 
 func (o GenerateIntermediateCAOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CertificateName) {
-		toSerialize["certificate_name"] = o.CertificateName
-	}
 	if !IsNil(o.IssuerDisplayId) {
 		toSerialize["issuer_display_id"] = o.IssuerDisplayId
 	}
@@ -226,8 +190,8 @@ func (o GenerateIntermediateCAOutput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.KeyName) {
 		toSerialize["key_name"] = o.KeyName
 	}
-	if !IsNil(o.ScepUrl) {
-		toSerialize["scep_url"] = o.ScepUrl
+	if !IsNil(o.RaKeyName) {
+		toSerialize["ra_key_name"] = o.RaKeyName
 	}
 	return toSerialize, nil
 }

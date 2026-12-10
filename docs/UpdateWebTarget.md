@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | Pointer to **string** | Deprecated - use description | [optional] 
+**CustomField** | Pointer to **map[string]string** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **Description** | Pointer to **string** | Description of the object | [optional] 
 **Json** | Pointer to **bool** | Set output format to JSON | [optional] [default to false]
 **KeepPrevVersion** | Pointer to **string** | Whether to keep previous version [true/false]. If not set, use default according to account settings | [optional] 
@@ -63,6 +64,31 @@ SetComment sets Comment field to given value.
 `func (o *UpdateWebTarget) HasComment() bool`
 
 HasComment returns a boolean if a field has been set.
+
+### GetCustomField
+
+`func (o *UpdateWebTarget) GetCustomField() map[string]string`
+
+GetCustomField returns the CustomField field if non-nil, zero value otherwise.
+
+### GetCustomFieldOk
+
+`func (o *UpdateWebTarget) GetCustomFieldOk() (*map[string]string, bool)`
+
+GetCustomFieldOk returns a tuple with the CustomField field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomField
+
+`func (o *UpdateWebTarget) SetCustomField(v map[string]string)`
+
+SetCustomField sets CustomField field to given value.
+
+### HasCustomField
+
+`func (o *UpdateWebTarget) HasCustomField() bool`
+
+HasCustomField returns a boolean if a field has been set.
 
 ### GetDescription
 

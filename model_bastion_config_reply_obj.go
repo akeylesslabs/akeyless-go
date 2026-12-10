@@ -21,6 +21,8 @@ var _ MappedNullable = &BastionConfigReplyObj{}
 // BastionConfigReplyObj struct for BastionConfigReplyObj
 type BastionConfigReplyObj struct {
 	ClusterId *string `json:"cluster_id,omitempty"`
+	// Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+	DeploymentLocked []string `json:"deployment_locked,omitempty"`
 	DesktopApp *SraDesktopAppConf `json:"desktop_app,omitempty"`
 	GatorClusterId *int64 `json:"gator_cluster_id,omitempty"`
 	Global *BastionGlobalConf `json:"global,omitempty"`
@@ -75,6 +77,38 @@ func (o *BastionConfigReplyObj) HasClusterId() bool {
 // SetClusterId gets a reference to the given string and assigns it to the ClusterId field.
 func (o *BastionConfigReplyObj) SetClusterId(v string) {
 	o.ClusterId = &v
+}
+
+// GetDeploymentLocked returns the DeploymentLocked field value if set, zero value otherwise.
+func (o *BastionConfigReplyObj) GetDeploymentLocked() []string {
+	if o == nil || IsNil(o.DeploymentLocked) {
+		var ret []string
+		return ret
+	}
+	return o.DeploymentLocked
+}
+
+// GetDeploymentLockedOk returns a tuple with the DeploymentLocked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BastionConfigReplyObj) GetDeploymentLockedOk() ([]string, bool) {
+	if o == nil || IsNil(o.DeploymentLocked) {
+		return nil, false
+	}
+	return o.DeploymentLocked, true
+}
+
+// HasDeploymentLocked returns a boolean if a field has been set.
+func (o *BastionConfigReplyObj) HasDeploymentLocked() bool {
+	if o != nil && !IsNil(o.DeploymentLocked) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeploymentLocked gets a reference to the given []string and assigns it to the DeploymentLocked field.
+func (o *BastionConfigReplyObj) SetDeploymentLocked(v []string) {
+	o.DeploymentLocked = v
 }
 
 // GetDesktopApp returns the DesktopApp field value if set, zero value otherwise.
@@ -249,6 +283,9 @@ func (o BastionConfigReplyObj) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.ClusterId) {
 		toSerialize["cluster_id"] = o.ClusterId
+	}
+	if !IsNil(o.DeploymentLocked) {
+		toSerialize["deployment_locked"] = o.DeploymentLocked
 	}
 	if !IsNil(o.DesktopApp) {
 		toSerialize["desktop_app"] = o.DesktopApp

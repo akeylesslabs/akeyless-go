@@ -20,9 +20,23 @@ var _ MappedNullable = &SshBastionConf{}
 
 // SshBastionConf struct for SshBastionConf
 type SshBastionConf struct {
+	// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+	AllowAgentForwarding *bool `json:"allow_agent_forwarding,omitempty"`
+	// Allow SSH port forwarding through the bastion (default false)
+	AllowPortForwarding *bool `json:"allow_port_forwarding,omitempty"`
+	// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+	CaptureKeystrokes *bool `json:"capture_keystrokes,omitempty"`
+	// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+	CaptureOutput *bool `json:"capture_output,omitempty"`
 	HideSessionRecording *bool `json:"hide_session_recording,omitempty"`
 	Kexalgs *string `json:"kexalgs,omitempty"`
 	LogForwarding *LogForwardingConfigPart `json:"log_forwarding,omitempty"`
+	// Additional RE2 regular expressions for redacting values from SSH session logs
+	MaskPatterns []string `json:"mask_patterns,omitempty"`
+	// Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+	MaskSecrets *bool `json:"mask_secrets,omitempty"`
+	// Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update
+	RecordingLocked []string `json:"recording_locked,omitempty"`
 	SessionTermination *SshBastionSessionTermination `json:"session_termination,omitempty"`
 }
 
@@ -41,6 +55,134 @@ func NewSshBastionConf() *SshBastionConf {
 func NewSshBastionConfWithDefaults() *SshBastionConf {
 	this := SshBastionConf{}
 	return &this
+}
+
+// GetAllowAgentForwarding returns the AllowAgentForwarding field value if set, zero value otherwise.
+func (o *SshBastionConf) GetAllowAgentForwarding() bool {
+	if o == nil || IsNil(o.AllowAgentForwarding) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowAgentForwarding
+}
+
+// GetAllowAgentForwardingOk returns a tuple with the AllowAgentForwarding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetAllowAgentForwardingOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowAgentForwarding) {
+		return nil, false
+	}
+	return o.AllowAgentForwarding, true
+}
+
+// HasAllowAgentForwarding returns a boolean if a field has been set.
+func (o *SshBastionConf) HasAllowAgentForwarding() bool {
+	if o != nil && !IsNil(o.AllowAgentForwarding) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowAgentForwarding gets a reference to the given bool and assigns it to the AllowAgentForwarding field.
+func (o *SshBastionConf) SetAllowAgentForwarding(v bool) {
+	o.AllowAgentForwarding = &v
+}
+
+// GetAllowPortForwarding returns the AllowPortForwarding field value if set, zero value otherwise.
+func (o *SshBastionConf) GetAllowPortForwarding() bool {
+	if o == nil || IsNil(o.AllowPortForwarding) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowPortForwarding
+}
+
+// GetAllowPortForwardingOk returns a tuple with the AllowPortForwarding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetAllowPortForwardingOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowPortForwarding) {
+		return nil, false
+	}
+	return o.AllowPortForwarding, true
+}
+
+// HasAllowPortForwarding returns a boolean if a field has been set.
+func (o *SshBastionConf) HasAllowPortForwarding() bool {
+	if o != nil && !IsNil(o.AllowPortForwarding) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowPortForwarding gets a reference to the given bool and assigns it to the AllowPortForwarding field.
+func (o *SshBastionConf) SetAllowPortForwarding(v bool) {
+	o.AllowPortForwarding = &v
+}
+
+// GetCaptureKeystrokes returns the CaptureKeystrokes field value if set, zero value otherwise.
+func (o *SshBastionConf) GetCaptureKeystrokes() bool {
+	if o == nil || IsNil(o.CaptureKeystrokes) {
+		var ret bool
+		return ret
+	}
+	return *o.CaptureKeystrokes
+}
+
+// GetCaptureKeystrokesOk returns a tuple with the CaptureKeystrokes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetCaptureKeystrokesOk() (*bool, bool) {
+	if o == nil || IsNil(o.CaptureKeystrokes) {
+		return nil, false
+	}
+	return o.CaptureKeystrokes, true
+}
+
+// HasCaptureKeystrokes returns a boolean if a field has been set.
+func (o *SshBastionConf) HasCaptureKeystrokes() bool {
+	if o != nil && !IsNil(o.CaptureKeystrokes) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptureKeystrokes gets a reference to the given bool and assigns it to the CaptureKeystrokes field.
+func (o *SshBastionConf) SetCaptureKeystrokes(v bool) {
+	o.CaptureKeystrokes = &v
+}
+
+// GetCaptureOutput returns the CaptureOutput field value if set, zero value otherwise.
+func (o *SshBastionConf) GetCaptureOutput() bool {
+	if o == nil || IsNil(o.CaptureOutput) {
+		var ret bool
+		return ret
+	}
+	return *o.CaptureOutput
+}
+
+// GetCaptureOutputOk returns a tuple with the CaptureOutput field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetCaptureOutputOk() (*bool, bool) {
+	if o == nil || IsNil(o.CaptureOutput) {
+		return nil, false
+	}
+	return o.CaptureOutput, true
+}
+
+// HasCaptureOutput returns a boolean if a field has been set.
+func (o *SshBastionConf) HasCaptureOutput() bool {
+	if o != nil && !IsNil(o.CaptureOutput) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaptureOutput gets a reference to the given bool and assigns it to the CaptureOutput field.
+func (o *SshBastionConf) SetCaptureOutput(v bool) {
+	o.CaptureOutput = &v
 }
 
 // GetHideSessionRecording returns the HideSessionRecording field value if set, zero value otherwise.
@@ -139,6 +281,102 @@ func (o *SshBastionConf) SetLogForwarding(v LogForwardingConfigPart) {
 	o.LogForwarding = &v
 }
 
+// GetMaskPatterns returns the MaskPatterns field value if set, zero value otherwise.
+func (o *SshBastionConf) GetMaskPatterns() []string {
+	if o == nil || IsNil(o.MaskPatterns) {
+		var ret []string
+		return ret
+	}
+	return o.MaskPatterns
+}
+
+// GetMaskPatternsOk returns a tuple with the MaskPatterns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetMaskPatternsOk() ([]string, bool) {
+	if o == nil || IsNil(o.MaskPatterns) {
+		return nil, false
+	}
+	return o.MaskPatterns, true
+}
+
+// HasMaskPatterns returns a boolean if a field has been set.
+func (o *SshBastionConf) HasMaskPatterns() bool {
+	if o != nil && !IsNil(o.MaskPatterns) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaskPatterns gets a reference to the given []string and assigns it to the MaskPatterns field.
+func (o *SshBastionConf) SetMaskPatterns(v []string) {
+	o.MaskPatterns = v
+}
+
+// GetMaskSecrets returns the MaskSecrets field value if set, zero value otherwise.
+func (o *SshBastionConf) GetMaskSecrets() bool {
+	if o == nil || IsNil(o.MaskSecrets) {
+		var ret bool
+		return ret
+	}
+	return *o.MaskSecrets
+}
+
+// GetMaskSecretsOk returns a tuple with the MaskSecrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetMaskSecretsOk() (*bool, bool) {
+	if o == nil || IsNil(o.MaskSecrets) {
+		return nil, false
+	}
+	return o.MaskSecrets, true
+}
+
+// HasMaskSecrets returns a boolean if a field has been set.
+func (o *SshBastionConf) HasMaskSecrets() bool {
+	if o != nil && !IsNil(o.MaskSecrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaskSecrets gets a reference to the given bool and assigns it to the MaskSecrets field.
+func (o *SshBastionConf) SetMaskSecrets(v bool) {
+	o.MaskSecrets = &v
+}
+
+// GetRecordingLocked returns the RecordingLocked field value if set, zero value otherwise.
+func (o *SshBastionConf) GetRecordingLocked() []string {
+	if o == nil || IsNil(o.RecordingLocked) {
+		var ret []string
+		return ret
+	}
+	return o.RecordingLocked
+}
+
+// GetRecordingLockedOk returns a tuple with the RecordingLocked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SshBastionConf) GetRecordingLockedOk() ([]string, bool) {
+	if o == nil || IsNil(o.RecordingLocked) {
+		return nil, false
+	}
+	return o.RecordingLocked, true
+}
+
+// HasRecordingLocked returns a boolean if a field has been set.
+func (o *SshBastionConf) HasRecordingLocked() bool {
+	if o != nil && !IsNil(o.RecordingLocked) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecordingLocked gets a reference to the given []string and assigns it to the RecordingLocked field.
+func (o *SshBastionConf) SetRecordingLocked(v []string) {
+	o.RecordingLocked = v
+}
+
 // GetSessionTermination returns the SessionTermination field value if set, zero value otherwise.
 func (o *SshBastionConf) GetSessionTermination() SshBastionSessionTermination {
 	if o == nil || IsNil(o.SessionTermination) {
@@ -181,6 +419,18 @@ func (o SshBastionConf) MarshalJSON() ([]byte, error) {
 
 func (o SshBastionConf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowAgentForwarding) {
+		toSerialize["allow_agent_forwarding"] = o.AllowAgentForwarding
+	}
+	if !IsNil(o.AllowPortForwarding) {
+		toSerialize["allow_port_forwarding"] = o.AllowPortForwarding
+	}
+	if !IsNil(o.CaptureKeystrokes) {
+		toSerialize["capture_keystrokes"] = o.CaptureKeystrokes
+	}
+	if !IsNil(o.CaptureOutput) {
+		toSerialize["capture_output"] = o.CaptureOutput
+	}
 	if !IsNil(o.HideSessionRecording) {
 		toSerialize["hide_session_recording"] = o.HideSessionRecording
 	}
@@ -189,6 +439,15 @@ func (o SshBastionConf) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LogForwarding) {
 		toSerialize["log_forwarding"] = o.LogForwarding
+	}
+	if !IsNil(o.MaskPatterns) {
+		toSerialize["mask_patterns"] = o.MaskPatterns
+	}
+	if !IsNil(o.MaskSecrets) {
+		toSerialize["mask_secrets"] = o.MaskSecrets
+	}
+	if !IsNil(o.RecordingLocked) {
+		toSerialize["recording_locked"] = o.RecordingLocked
 	}
 	if !IsNil(o.SessionTermination) {
 		toSerialize["session_termination"] = o.SessionTermination

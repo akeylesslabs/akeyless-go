@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
 **UserName** | Pointer to **string** |  | [optional] 
 
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewDockerhubTargetDetailsWithDefaults instantiates a new DockerhubTargetDetails object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCustomFields
+
+`func (o *DockerhubTargetDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *DockerhubTargetDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *DockerhubTargetDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *DockerhubTargetDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetPassword
 

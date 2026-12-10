@@ -20,6 +20,7 @@ var _ MappedNullable = &HashiVaultTargetDetails{}
 
 // HashiVaultTargetDetails HashiVaultTargetDetails
 type HashiVaultTargetDetails struct {
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	VaultNamespaces *string `json:"vault_namespaces,omitempty"`
 	VaultToken *string `json:"vault_token,omitempty"`
 	VaultUrl *string `json:"vault_url,omitempty"`
@@ -40,6 +41,38 @@ func NewHashiVaultTargetDetails() *HashiVaultTargetDetails {
 func NewHashiVaultTargetDetailsWithDefaults() *HashiVaultTargetDetails {
 	this := HashiVaultTargetDetails{}
 	return &this
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *HashiVaultTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HashiVaultTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *HashiVaultTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *HashiVaultTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetVaultNamespaces returns the VaultNamespaces field value if set, zero value otherwise.
@@ -148,6 +181,9 @@ func (o HashiVaultTargetDetails) MarshalJSON() ([]byte, error) {
 
 func (o HashiVaultTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.VaultNamespaces) {
 		toSerialize["vault_namespaces"] = o.VaultNamespaces
 	}

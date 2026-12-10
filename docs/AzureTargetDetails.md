@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **AzureTenantId** | Pointer to **string** |  | [optional] 
 **AzureUsername** | Pointer to **string** |  | [optional] 
 **ConnectionType** | Pointer to **string** |  | [optional] 
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **ExpirationDate** | Pointer to **time.Time** |  | [optional] 
 **GraceRotatedSecretKey** | Pointer to **string** |  | [optional] 
 **UseGwCloudIdentity** | Pointer to **bool** |  | [optional] 
@@ -260,6 +261,31 @@ SetConnectionType sets ConnectionType field to given value.
 `func (o *AzureTargetDetails) HasConnectionType() bool`
 
 HasConnectionType returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *AzureTargetDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *AzureTargetDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *AzureTargetDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *AzureTargetDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetExpirationDate
 

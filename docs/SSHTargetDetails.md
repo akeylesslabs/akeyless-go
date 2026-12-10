@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthType** | Pointer to **string** | AuthType is a non-secret auth indication (password | private_key). Prefer Target.Attributes[auth_type] for list responses; this field may be populated on get-target-details for convenience. | [optional] 
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **Host** | Pointer to **string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
 **Port** | Pointer to **string** |  | [optional] 
@@ -55,6 +56,31 @@ SetAuthType sets AuthType field to given value.
 `func (o *SSHTargetDetails) HasAuthType() bool`
 
 HasAuthType returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *SSHTargetDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *SSHTargetDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *SSHTargetDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *SSHTargetDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetHost
 

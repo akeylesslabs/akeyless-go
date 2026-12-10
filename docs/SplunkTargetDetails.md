@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Audience** | Pointer to **string** | Token audience | [optional] 
 **AuthMode** | Pointer to **string** | Authentication mode: \&quot;username\&quot; or \&quot;token\&quot; | [optional] 
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
 **SplunkPayload** | Pointer to [**SplunkPayload**](SplunkPayload.md) |  | [optional] 
 **SplunkUrl** | Pointer to **string** | Splunk server URL | [optional] 
@@ -82,6 +83,31 @@ SetAuthMode sets AuthMode field to given value.
 `func (o *SplunkTargetDetails) HasAuthMode() bool`
 
 HasAuthMode returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *SplunkTargetDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *SplunkTargetDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *SplunkTargetDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *SplunkTargetDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetPassword
 

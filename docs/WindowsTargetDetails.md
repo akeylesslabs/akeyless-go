@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Certificate** | Pointer to **string** |  | [optional] 
 **ConnectionType** | Pointer to **string** |  | [optional] 
+**CustomFields** | Pointer to **map[string]string** |  | [optional] 
 **DomainName** | Pointer to **string** |  | [optional] 
 **Hostname** | Pointer to **string** |  | [optional] 
 **Password** | Pointer to **string** |  | [optional] 
@@ -81,6 +82,31 @@ SetConnectionType sets ConnectionType field to given value.
 `func (o *WindowsTargetDetails) HasConnectionType() bool`
 
 HasConnectionType returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *WindowsTargetDetails) GetCustomFields() map[string]string`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *WindowsTargetDetails) GetCustomFieldsOk() (*map[string]string, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *WindowsTargetDetails) SetCustomFields(v map[string]string)`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *WindowsTargetDetails) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetDomainName
 

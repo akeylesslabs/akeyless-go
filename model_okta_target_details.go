@@ -20,6 +20,7 @@ var _ MappedNullable = &OktaTargetDetails{}
 
 // OktaTargetDetails OktaTargetDetails defines details for an Okta target
 type OktaTargetDetails struct {
+	CustomFields *map[string]string `json:"custom_fields,omitempty"`
 	OktaApiToken *string `json:"okta_api_token,omitempty"`
 	OktaUrl *string `json:"okta_url,omitempty"`
 }
@@ -39,6 +40,38 @@ func NewOktaTargetDetails() *OktaTargetDetails {
 func NewOktaTargetDetailsWithDefaults() *OktaTargetDetails {
 	this := OktaTargetDetails{}
 	return &this
+}
+
+// GetCustomFields returns the CustomFields field value if set, zero value otherwise.
+func (o *OktaTargetDetails) GetCustomFields() map[string]string {
+	if o == nil || IsNil(o.CustomFields) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.CustomFields
+}
+
+// GetCustomFieldsOk returns a tuple with the CustomFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OktaTargetDetails) GetCustomFieldsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.CustomFields) {
+		return nil, false
+	}
+	return o.CustomFields, true
+}
+
+// HasCustomFields returns a boolean if a field has been set.
+func (o *OktaTargetDetails) HasCustomFields() bool {
+	if o != nil && !IsNil(o.CustomFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomFields gets a reference to the given map[string]string and assigns it to the CustomFields field.
+func (o *OktaTargetDetails) SetCustomFields(v map[string]string) {
+	o.CustomFields = &v
 }
 
 // GetOktaApiToken returns the OktaApiToken field value if set, zero value otherwise.
@@ -115,6 +148,9 @@ func (o OktaTargetDetails) MarshalJSON() ([]byte, error) {
 
 func (o OktaTargetDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomFields) {
+		toSerialize["custom_fields"] = o.CustomFields
+	}
 	if !IsNil(o.OktaApiToken) {
 		toSerialize["okta_api_token"] = o.OktaApiToken
 	}

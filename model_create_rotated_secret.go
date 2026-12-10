@@ -67,7 +67,7 @@ type CreateRotatedSecret struct {
 	Name string `json:"name"`
 	// The length of the password to be generated
 	PasswordLength *string `json:"password-length,omitempty"`
-	// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+	// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
 	RotateAfterDisconnect *string `json:"rotate-after-disconnect,omitempty"`
 	// Rotate this secret after it is unlocked
 	RotateOnUnlock *string `json:"rotate-on-unlock,omitempty"`
